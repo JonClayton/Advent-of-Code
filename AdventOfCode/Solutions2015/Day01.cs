@@ -1,6 +1,6 @@
 namespace AdventOfCode.Solutions2015;
 
-public class Day01(bool skip = false) : Solution<long?>(skip)
+public class Day01 : Solution<long?>
 {
     private int _floor;
 
@@ -14,7 +14,7 @@ public class Day01(bool skip = false) : Solution<long?>(skip)
         return lines.First().TakeWhile(NotInBasement).Count() + 1;
     }
 
-    protected override void SolutionReset()
+    protected override void ResetSolution()
     {
         _floor = 0;
     }
@@ -24,7 +24,7 @@ public class Day01(bool skip = false) : Solution<long?>(skip)
         return lastFloor + (move == '(' ? 1 : -1);
     }
 
-    private bool NotInBasement(char c, int i)
+    private bool NotInBasement(char c)
     {
         _floor += c == '(' ? 1 : -1;
         return _floor != -1;

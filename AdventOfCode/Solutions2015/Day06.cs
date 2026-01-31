@@ -2,19 +2,26 @@ namespace AdventOfCode.Solutions2015;
 
 public partial class Day06 : Solution<long?>
 {
-    private Map<Location<int>, int> _lightGrid = null!;
+    private readonly Map<Location<int>, int> _lightGrid = new(1000, 1000, () => new Location<int>(0));
+    private List<Instruction> _instructions = [];
 
     [GeneratedRegex(@"(^\D+)(\d{1,3}),(\d{1,3})\D+(\d{1,3}),(\d{1,3})$")]
-    private static partial Regex MyRegex();
+    private static partial Regex InstructionRegex();
 
     protected override long? FirstSolution(List<string> lines)
     {
-        return GeneralSolution(lines, true);
+        ReadInstructions(lines);
+        return GeneralSolution(true);
     }
 
     protected override long? SecondSolution(List<string> lines)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(false);
+    }
+
+    protected override void ResetSolution()
+    {
+        _lightGrid.SetLocationValues(0);
     }
 
     private static void FollowInstruction(Instruction instruction, Action<string, float, float> action)
@@ -24,11 +31,10 @@ public partial class Day06 : Solution<long?>
             action(instruction.Action, x, y);
     }
 
-    private long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(bool isFirstSolution)
     {
-        _lightGrid = new Map<Location<int>, int>(1000, 1000, () => new Location<int>(0));
-        lines.Select(line => new Instruction(MyRegex().Match(line).Groups)).ToList()
-            .ForEach(instruction => FollowInstruction(instruction, isFirstSolution ? PerformAction1 : PerformAction2));
+        _instructions.ForEach(instruction =>
+            FollowInstruction(instruction, isFirstSolution ? PerformAction1 : PerformAction2));
         return _lightGrid.Locations.Sum(pair => pair.Value.Value);
     }
 
@@ -58,6 +64,12 @@ public partial class Day06 : Solution<long?>
                 _lightGrid.Locations[new Vector2(x, y)].Value--;
                 break;
         }
+    }
+
+    private void ReadInstructions(List<string> lines)
+    {
+        if (AreInputsNew)
+            _instructions = lines.Select(line => new Instruction(InstructionRegex().Match(line).Groups)).ToList();
     }
 
     private class Instruction(GroupCollection captures)

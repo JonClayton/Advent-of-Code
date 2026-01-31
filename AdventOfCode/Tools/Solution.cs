@@ -5,32 +5,14 @@ namespace AdventOfCode.Tools;
 
 public abstract partial class Solution<TType>
 {
-    private readonly List<string> _puzzleInput;
+    protected bool AreInputsNew = true;
+    private readonly Inputs<TType> _inputs;
     private readonly string _solutionDay;
     private readonly Stopwatch _stopWatch = new();
-    private readonly List<TType> _test1ExpectedList;
-    private readonly List<List<string>> _test1InputsList;
-    private readonly List<TType> _test2ExpectedList;
-    private readonly List<List<string>> _test2InputsList;
 
-    protected Solution(bool skip = false)
+protected Solution()
     {
-        (_solutionDay, var inputs) = ReadInputFile();
-        _puzzleInput = inputs.PuzzleInput.Split("\n").ToList();
-        _test1ExpectedList = inputs.Test1Result is not null
-            ? [inputs.Test1Result]
-            : inputs.Test1Results;
-        _test2ExpectedList = inputs.Test2Result is not null
-            ? [inputs.Test2Result]
-            : inputs.Test2Results;
-        _test1InputsList = string.IsNullOrEmpty(inputs.TestInput)
-            ? inputs.Test1Inputs.Select(input => input.Split("\n").ToList()).ToList()
-            : [inputs.TestInput.Split("\n").ToList()];
-        _test2InputsList = string.IsNullOrEmpty(inputs.TestInput)
-            ? inputs.Test2Inputs.Select(input => input.Split("\n").ToList()).ToList()
-            : _test1InputsList;
-        // if (_test1InputsList.Count == 0) _test1InputsList.Add(inputs.Test1Input.Split("\n").ToList());
-        // if (_test2InputsList.Count == 0) _test2InputsList.Add(inputs.Test2Input.Split("\n").ToList());
+        (_solutionDay, _inputs) = ReadInputFile();
     }
 
     public void Run(bool skip = false)
@@ -41,23 +23,76 @@ public abstract partial class Solution<TType>
             return;
         }
         
-        if (!TrySolution(true, out var firstSolution)) return;
-        if (TrySolution(false, out var secondSolution))
+        var testInputList =  string.IsNullOrEmpty(_inputs.TestInput)
+            ? _inputs.Test1Inputs.Select(input => input.Split("\n").ToList()).ToList()
+            : [_inputs.TestInput.Split("\n").ToList()];
+        var expectedList = _inputs.Test1Result is not null ? [_inputs.Test1Result] : _inputs.Test1Results;
+        var (success, result, iteration) = RunTest(true, testInputList, expectedList);
+        if (!success)
         {
-            ConsoleInColor(
-                $"Day{_solutionDay} solved in {_stopWatch.ElapsedMilliseconds}ms: part 1 = {firstSolution}, part 2 = {secondSolution}",
-                ConsoleColor.DarkGreen);
+            ReportFailedTest(true, result, expectedList[iteration], iteration);
             return;
         }
 
-        ConsoleInColor($"Solution Day{_solutionDay} part 1: {firstSolution}", ConsoleColor.Yellow);
-        ConsoleInColor($"Run time: {_stopWatch.ElapsedMilliseconds}ms", ConsoleColor.Yellow);
+        AreInputsNew = false;
+        if (string.IsNullOrEmpty(_inputs.TestInput))
+        {
+            testInputList = _inputs.Test2Inputs.Select(input => input.Split("\n").ToList()).ToList();
+            AreInputsNew = true;
+        }
+
+        expectedList = _inputs.Test2Result is not null ? [_inputs.Test2Result] : _inputs.Test2Results;
+        (success, result, iteration) = RunTest(false, testInputList, expectedList);
+        if (!success)
+        {
+            ReportFailedTest(false, result, expectedList[iteration], iteration);
+        }
+        
+        var input = _inputs.PuzzleInput.Split("\n").ToList();
+        AreInputsNew = true;
+        var (result1, time1) = RunSolution(true, input);
+
+        if (!success)
+        {
+            ConsoleInColor($"Solution Day{_solutionDay} part 1: {result1} ({time1}ms)", ConsoleColor.Yellow);
+            return;
+        }
+        
+        var (result2, time2) = RunSolution(false, input);
+        AreInputsNew = false;
+        ConsoleInColor(
+            $"Day{_solutionDay} solved in {time1+time2}ms: part 1 = {result1} ({time1}ms), part 2 = {result2} ({time2}ms)",
+            ConsoleColor.DarkGreen);
+    }
+
+    private (TType result, long time) RunSolution(bool isPart1, List<string> input)
+    {
+        Func<List<string>, TType> solution = isPart1 ? FirstSolution : SecondSolution;
+        ResetSolution();
+        _stopWatch.Restart();
+        var result = solution(input);
+        _stopWatch.Stop();
+        return (result, _stopWatch.ElapsedMilliseconds);
+    }
+
+    private (bool success, TType result, int iteration) RunTest(bool isPart1, List<List<string>> inputList, List<TType> expectedList)
+    {
+        Func<List<string>, TType> solution = isPart1 ? FirstSolution : SecondSolution;
+        for (var i = 0; i < inputList.Count; i++)
+        {
+            ResetSolution();
+            var result = solution(inputList[i]);
+            var expected = expectedList[i];
+            if (result != null && result.Equals(expected)) continue;
+            return (false, result, i);
+        }
+        return (true, expectedList.Last(), 0);
     }
 
     protected abstract TType FirstSolution(List<string> lines);
     protected abstract TType SecondSolution(List<string> lines);
-
-    protected virtual void SolutionReset()
+    
+    protected virtual void ResetSolution()
     {
     }
 
@@ -111,28 +146,6 @@ public abstract partial class Solution<TType>
         ConsoleInColor(
             $"Test for Day{_solutionDay} part {(isPart1 ? 1 : 2)}: failed with actual={result} and expected={expectedResult}{(iteration > 0 ? $" on example #{iteration + 1}" : string.Empty)}",
             ConsoleColor.Red);
-    }
-
-    private bool TrySolution(bool isPart1, out TType result)
-    {
-        Func<List<string>, TType> solution = isPart1 ? FirstSolution : SecondSolution;
-        var inputs = isPart1 ? _test1InputsList : _test2InputsList;
-        var expectedList = isPart1 ? _test1ExpectedList : _test2ExpectedList;
-        for (var i = 0; i < inputs.Count; i++)
-        {
-            SolutionReset();
-            result = solution(inputs[i]);
-            var expected = expectedList[i];
-            if (result != null && result.Equals(expected)) continue;
-            ReportFailedTest(isPart1, result, expected, i);
-            return false;
-        }
-
-        SolutionReset();
-        _stopWatch.Start();
-        result = solution(_puzzleInput);
-        _stopWatch.Stop();
-        return true;
     }
 
     protected static List<List<string>> Separate(List<string> input)

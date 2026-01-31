@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions2015;
 public class Day18 : Solution<long?>
 {
     private HashSet<Vector2> _corners = [];
-    private Map<Location<bool>, bool> _lightGrid = null!;
+    private MapWithNeighbors<LocationWithNeighbors<bool>, bool> _lightGrid = null!;
 
     protected override long? FirstSolution(List<string> lines)
     {
@@ -17,7 +17,9 @@ public class Day18 : Solution<long?>
 
     private long GeneralSolution(List<string> lines, bool isFirstSolution)
     {
-        _lightGrid = new Map<Location<bool>, bool>(lines, c => new Location<bool>(c == '#'), true);
+        _lightGrid =
+            new MapWithNeighbors<LocationWithNeighbors<bool>, bool>(lines,
+                c => new LocationWithNeighbors<bool>(c == '#'), true);
         _corners =
         [
             Vector2.Zero, Vector2.UnitX * (_lightGrid.XRange - 1), Vector2.UnitY * (_lightGrid.YRange - 1),
@@ -42,13 +44,13 @@ public class Day18 : Solution<long?>
         return _lightGrid.Locations.Values.Where(IsStateChanged)
             .Select(location => location.Coordinates).ToList();
 
-        bool IsStateChanged(Location<bool> location)
+        bool IsStateChanged(LocationWithNeighbors<bool> locationWithNeighbors)
         {
-            if (!isFirst && _corners.Contains(location.Coordinates))
-                return !location.Value;
-            var countNeighborsOn = location.Neighbors.Values.Count(neighbor => neighbor.Value);
-            if (countNeighborsOn == 3) return !location.Value;
-            return countNeighborsOn != 2 && location.Value;
+            if (!isFirst && _corners.Contains(locationWithNeighbors.Coordinates))
+                return !locationWithNeighbors.Value;
+            var countNeighborsOn = locationWithNeighbors.Neighbors.Values.Count(neighbor => neighbor.Value);
+            if (countNeighborsOn == 3) return !locationWithNeighbors.Value;
+            return countNeighborsOn != 2 && locationWithNeighbors.Value;
         }
     }
 

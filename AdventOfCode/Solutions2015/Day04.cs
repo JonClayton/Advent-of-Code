@@ -5,6 +5,9 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day04 : Solution<long?>
 {
+    private static readonly byte ByteZero = byte.Parse("0", CultureInfo.InvariantCulture);
+    private long _part1Result;
+
     protected override long? FirstSolution(List<string> lines)
     {
         return GeneralSolution(lines, true);
@@ -15,24 +18,26 @@ public class Day04 : Solution<long?>
         return GeneralSolution(lines, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(List<string> lines, bool isFirstSolution)
     {
-        var result = 0L;
-        var byteZero = byte.Parse("0", CultureInfo.InvariantCulture);
-        while (true)
-        {
-            var bytes = UseBrokenAlgorithm(result, lines);
-            if (bytes[0] == byteZero
-                && bytes[1] == byteZero
-                && (isFirstSolution ? Convert.ToHexString(bytes[2..3]).StartsWith('0') : bytes[2] == byteZero))
-                return result;
-            result++;
-        }
-    }
+        var result = isFirstSolution ? 0 : _part1Result;
+        var input = lines.First();
+        while (!IsValid(UseBrokenHashAlgorithm(result))) result++;
+        if (isFirstSolution) _part1Result = result;
+        return result;
 
-    [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
-    private static byte[] UseBrokenAlgorithm(long result, List<string> lines)
-    {
-        return MD5.HashData(Encoding.UTF8.GetBytes($"{lines.First()}{result}"));
+        bool IsValid(byte[] bytes)
+        {
+            return bytes[0] == ByteZero && bytes[1] == ByteZero &&
+                   (isFirstSolution
+                       ? Convert.ToHexString(bytes[2..3]).StartsWith('0')
+                       : bytes[2] == ByteZero);
+        }
+
+        [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
+        byte[] UseBrokenHashAlgorithm(long num)
+        {
+            return MD5.HashData(Encoding.UTF8.GetBytes($"{input}{num}"));
+        }
     }
 }
