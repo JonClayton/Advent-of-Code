@@ -1,0 +1,6 @@
+{
+  "puzzle_input": "To continue, please consult the code grid in the manual.  Enter the code at row 2947, column 3029.",
+  "test_input": "To continue, please consult the code grid in the manual.  Enter the code at row 0006, column 0006.",
+  "test_1_result": 27995004,
+  "test_2_result": 27995004
+}

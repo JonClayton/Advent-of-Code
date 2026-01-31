@@ -7,7 +7,6 @@ public abstract partial class Solution<TType>
 {
     private readonly List<string> _puzzleInput;
     private readonly string _solutionDay;
-    private readonly string _solutionYear;
     private readonly Stopwatch _stopWatch = new();
     private readonly List<TType> _test1ExpectedList;
     private readonly List<List<string>> _test1InputsList;
@@ -16,12 +15,7 @@ public abstract partial class Solution<TType>
 
     protected Solution(bool skip = false)
     {
-        var fullName = GetType().FullName;
-        if (!FullNameRegex().IsMatch(fullName ?? throw new InvalidOperationException()))
-            throw new ArgumentException("Invalid solution class name, must be \"AdventOfCode.Solutions####.Day##\"");
-        _solutionDay = fullName[^2..];
-        _solutionYear = fullName.Split('.')[^2][^4..];
-        var inputs = GetInputs();
+        (_solutionDay, var inputs) = ReadInputFile();
         _puzzleInput = inputs.PuzzleInput.Split("\n").ToList();
         _test1ExpectedList = inputs.Test1Result is not null
             ? [inputs.Test1Result]
@@ -35,8 +29,8 @@ public abstract partial class Solution<TType>
         _test2InputsList = string.IsNullOrEmpty(inputs.TestInput)
             ? inputs.Test2Inputs.Select(input => input.Split("\n").ToList()).ToList()
             : _test1InputsList;
-        if (_test1InputsList.Count == 0) _test1InputsList.Add(inputs.Test1Input.Split("\n").ToList());
-        if (_test2InputsList.Count == 0) _test2InputsList.Add(inputs.Test2Input.Split("\n").ToList());
+        // if (_test1InputsList.Count == 0) _test1InputsList.Add(inputs.Test1Input.Split("\n").ToList());
+        // if (_test2InputsList.Count == 0) _test2InputsList.Add(inputs.Test2Input.Split("\n").ToList());
     }
 
     public void Run(bool skip = false)
@@ -76,38 +70,42 @@ public abstract partial class Solution<TType>
 
     [GeneratedRegex(@"^AdventOfCode.Solutions\d{4}.Day\d{2}$")]
     private static partial Regex FullNameRegex();
-
-    private Inputs<TType> GetInputs()
+    
+    private (string, Inputs<TType>) ReadInputFile()
     {
-        var result = new Inputs<TType>();
+        var inputs = new Inputs<TType>();
+        var fullName = GetType().FullName;
+        if (!FullNameRegex().IsMatch(fullName ?? throw new InvalidOperationException()))
+            throw new ArgumentException("Invalid solution class name, must be \"AdventOfCode.Solutions####.Day##\"");
+        var day= fullName[^2..];
+        var year = fullName.Split('.')[^2][^4..];
 
         try
         {
-            var path = $"../../../../inputs/{_solutionYear}/{_solutionDay}.json";
-            result = JsonSerializer.Deserialize<Inputs<TType>>(File.ReadAllText(path)) ?? result;
-            result.Day = int.Read(_solutionDay);
-            if (result.Test1Result is null && result.Test1Results is null)
+            var path = $"../../../../inputs/{year}/{day}.json";
+            inputs = JsonSerializer.Deserialize<Inputs<TType>>(File.ReadAllText(path)) ?? inputs;
+            inputs.Day = int.Read(day);
+            if (inputs.Test1Result is null && inputs.Test1Results is null)
                 throw new ArgumentException("test_1_result and test_1_results cannot both be null");
-            if (result.Test2Result is null && result.Test2Results is null)
+            if (inputs.Test2Result is null && inputs.Test2Results is null)
                 throw new ArgumentException("test_2_result and test_2_results cannot both be null");
-            if (string.IsNullOrEmpty(result.TestInput)
-                && ((result.Test1Inputs.Count == 0 && string.IsNullOrEmpty(result.Test1Input))
-                    || (result.Test2Inputs.Count == 0 && string.IsNullOrEmpty(result.Test2Input))))
+            if (string.IsNullOrEmpty(inputs.TestInput)
+                && ((inputs.Test1Inputs.Count == 0 && string.IsNullOrEmpty(inputs.Test1Input))
+                    || (inputs.Test2Inputs.Count == 0 && string.IsNullOrEmpty(inputs.Test2Input))))
                 throw new ArgumentException("test input must be present");
         }
         catch (DirectoryNotFoundException)
         {
-            ConsoleInColor($"Directory {_solutionYear} not found in inputs directory", ConsoleColor.Red);
+            ConsoleInColor($"Directory {year} not found in inputs directory", ConsoleColor.Red);
         }
         catch (FileNotFoundException)
         {
-            ConsoleInColor($"File '{_solutionDay}.json' not found in inputs directory",
+            ConsoleInColor($"File '{day}.json' not found in inputs directory",
                 ConsoleColor.Red);
         }
-
-        return result;
+        return (day, inputs);
     }
-
+    
     private void ReportFailedTest(bool isPart1, TType result, TType expectedResult, int iteration)
     {
         ConsoleInColor(

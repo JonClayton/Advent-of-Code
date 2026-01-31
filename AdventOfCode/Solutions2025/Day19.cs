@@ -1,7 +1,6 @@
-namespace AdventOfCode.Tools;
+namespace AdventOfCode.Solutions2025;
 
-// ReSharper disable once UnusedType.Global
-public class Day00 : Solution<long?>
+public class Day19 : Solution<long?>
 {
     protected override long? FirstSolution(List<string> lines)
     {
