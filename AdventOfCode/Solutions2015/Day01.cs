@@ -4,14 +4,14 @@ public class Day01 : Solution<long?>
 {
     private int _floor;
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return lines.First().Aggregate(0, MoveToNextFloor);
+        return input.FirstString.Aggregate(0, MoveToNextFloor);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return lines.First().TakeWhile(NotInBasement).Count() + 1;
+        return input.FirstString.TakeWhile(NotInBasement).Count() + 1;
     }
 
     protected override void ResetSolution()

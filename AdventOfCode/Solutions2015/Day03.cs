@@ -10,21 +10,20 @@ public class Day03 : Solution<long?>
         { '<', -Vector2.UnitX }
     };
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, 1);
+        return GeneralSolution(input, 1);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, 2);
+        return GeneralSolution(input, 2);
     }
 
-    private static long GeneralSolution(List<string> lines, int index)
+    private static long GeneralSolution(InputObject input, int index)
     {
-        return lines.First()
-            .Aggregate(new List<Vector2> { Vector2.Zero, Vector2.Zero },
-                (agg, move) => LocationAggregator(agg, move, index)).ToHashSet().Count;
+        return input.FirstString.Aggregate(new List<Vector2> { Vector2.Zero, Vector2.Zero },
+            (agg, move) => LocationAggregator(agg, move, index)).ToHashSet().Count;
     }
 
     private static List<Vector2> LocationAggregator(List<Vector2> locations, char move, int index)

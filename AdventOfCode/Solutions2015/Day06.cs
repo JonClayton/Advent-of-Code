@@ -8,13 +8,13 @@ public partial class Day06 : Solution<long?>
     [GeneratedRegex(@"(^\D+)(\d{1,3}),(\d{1,3})\D+(\d{1,3}),(\d{1,3})$")]
     private static partial Regex InstructionRegex();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        ReadInstructions(lines);
+        ReadInstructions(input);
         return GeneralSolution(true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
         return GeneralSolution(false);
     }
@@ -66,10 +66,10 @@ public partial class Day06 : Solution<long?>
         }
     }
 
-    private void ReadInstructions(List<string> lines)
+    private void ReadInstructions(InputObject input)
     {
         if (AreInputsNew)
-            _instructions = lines.Select(line => new Instruction(InstructionRegex().Match(line).Groups)).ToList();
+            _instructions = input.Strings.Select(line => new Instruction(InstructionRegex().Match(line).Groups)).ToList();
     }
 
     private class Instruction(GroupCollection captures)

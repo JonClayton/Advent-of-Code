@@ -7,20 +7,20 @@ public class Day12 : Solution<long?>
 {
     private bool _excludeRed;
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines);
+        return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
         _excludeRed = true;
-        return GeneralSolution(lines);
+        return GeneralSolution(input);
     }
 
-    private long GeneralSolution(List<string> lines)
+    private long GeneralSolution(InputObject input)
     {
-        return Value(JsonNode.Parse(lines.First())!);
+        return Value(JsonNode.Parse(input.FirstString)!);
     }
 
     private long Value(dynamic input)

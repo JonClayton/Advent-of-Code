@@ -39,19 +39,19 @@ public partial class Day21 : Solution<long?>
     [GeneratedRegex(Utilities.RegexForNumberFind)]
     private static partial Regex NumsRegex();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var nums = lines.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
+        var nums = input.Strings.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
         var hitPoints = nums[0];
         var builds = isFirstSolution
             ? GetBuildsOrderedByCost(Budget)

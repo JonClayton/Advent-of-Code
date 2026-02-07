@@ -2,22 +2,22 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day02 : Solution<long?>
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, nums =>
+        return GeneralSolution(input, nums =>
         {
             var sides = new List<long> { nums[0] * nums[1], nums[0] * nums[2], nums[1] * nums[2] };
             return 2 * sides.Sum() + sides.Min();
         });
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, nums => nums.Product() + 2 * (nums.Sum() - nums.Max()));
+        return GeneralSolution(input, nums => nums.Product() + 2 * (nums.Sum() - nums.Max()));
     }
 
-    private static long? GeneralSolution(List<string> lines, Func<List<long>, long> selector)
+    private static long? GeneralSolution(InputObject input, Func<List<long>, long> selector)
     {
-        return lines.Select(line => line.Split("x").Select(long.Parse).ToList()).Select(selector).Sum();
+        return input.Strings.Select(line => line.Split("x").Select(long.Parse).ToList()).Select(selector).Sum();
     }
 }

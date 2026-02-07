@@ -8,19 +8,19 @@ public partial class Day11 : Solution<string>
     [GeneratedRegex(@"(.)\1")]
     private static partial Regex HasPairRegex();
 
-    protected override string FirstSolution(List<string> lines)
+    protected override string FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override string SecondSolution(List<string> lines)
+    protected override string SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static string GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static string GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var password = lines.First();
+        var password = input.FirstString;
         while (true)
         {
             password = Increment(password);

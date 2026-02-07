@@ -38,14 +38,14 @@ public class Day16 : Solution<long?>
         { "cats", 7 }
     };
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return lines.Select(line => new Sue(line)).ToList().Single(IsRightSue).Number;
+        return input.Strings.Select(line => new Sue(line)).ToList().Single(IsRightSue).Number;
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return lines.Select(line => new Sue(line)).ToList().Single(IsRightSue2).Number;
+        return input.Strings.Select(line => new Sue(line)).ToList().Single(IsRightSue2).Number;
     }
 
 

@@ -5,20 +5,20 @@ public class Day18 : Solution<long?>
     private HashSet<Vector2> _corners = [];
     private MapWithNeighbors<LocationWithNeighbors<bool>, bool> _lightGrid = null!;
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isFirstSolution)
     {
         _lightGrid =
-            new MapWithNeighbors<LocationWithNeighbors<bool>, bool>(lines,
+            new MapWithNeighbors<LocationWithNeighbors<bool>, bool>(input.Strings,
                 c => new LocationWithNeighbors<bool>(c == '#'), true);
         _corners =
         [

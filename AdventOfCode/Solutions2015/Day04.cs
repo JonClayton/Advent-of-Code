@@ -8,20 +8,20 @@ public class Day04 : Solution<long?>
     private static readonly byte ByteZero = byte.Parse("0", CultureInfo.InvariantCulture);
     private long _part1Result;
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isFirstSolution)
     {
+        var key  = input.FirstString;
         var result = isFirstSolution ? 0 : _part1Result;
-        var input = lines.First();
         while (!IsValid(UseBrokenHashAlgorithm(result))) result++;
         if (isFirstSolution) _part1Result = result;
         return result;
@@ -37,7 +37,7 @@ public class Day04 : Solution<long?>
         [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
         byte[] UseBrokenHashAlgorithm(long num)
         {
-            return MD5.HashData(Encoding.UTF8.GetBytes($"{input}{num}"));
+            return MD5.HashData(Encoding.UTF8.GetBytes($"{key}{num}"));
         }
     }
 }

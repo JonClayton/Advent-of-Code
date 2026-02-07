@@ -2,19 +2,19 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day09 : Solution<long?>
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var pairs = lines.Select(line => new CityPair(line)).ToList();
+        var pairs = input.Strings.Select(line => new CityPair(line)).ToList();
         var pairDistances =
             pairs.ToDictionary(pair => pair.Cities[0].ConcatInOrder(pair.Cities[1]), pair => pair.Distance);
         var cities = pairs.SelectMany(pair => pair.Cities).ToHashSet();

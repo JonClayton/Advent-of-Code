@@ -3,14 +3,14 @@ namespace AdventOfCode.Solutions2016;
 public class Day18 : Solution<long?>
 
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input.Strings, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input.Strings, false);
     }
 
     private static long GeneralSolution(List<string> lines, bool isFirstSolution)

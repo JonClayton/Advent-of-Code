@@ -4,20 +4,21 @@ public partial class Day07 : Solution<long?>
 {
     private readonly Dictionary<string, uint> _wireSignals = new();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines);
+        return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines.Append("46065 -> b").ToList());
+        return GeneralSolution(input, true);
     }
 
-    private long GeneralSolution(List<string> lines)
+    private long GeneralSolution(InputObject input, bool isSecond = false)
     {
         _wireSignals.Clear();
-        var instructions = lines.Select(line => line.Split(" -> ")).Select(halves => new Instruction(halves)).ToList();
+        var instructions = input.Strings.Select(line => line.Split(" -> ")).Select(halves => new Instruction(halves)).ToList();
+        if (isSecond) instructions.Add(new Instruction(["46065", "b"]));
         while (instructions.Count > 0)
             instructions = instructions.Where(instruction => !TryFollowInstruction(instruction)).ToList();
         return _wireSignals["a"];

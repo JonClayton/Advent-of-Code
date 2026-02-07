@@ -7,14 +7,14 @@ public partial class Day22 : Solution<long?>
     [GeneratedRegex(Utilities.RegexForNumberFind)]
     private static partial Regex NumsRegex();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input.Strings, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input.Strings, false);
     }
 
     private long GeneralSolution(List<string> lines, bool isFirstSolution)

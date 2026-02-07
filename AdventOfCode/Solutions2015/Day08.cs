@@ -8,21 +8,21 @@ public partial class Day08 : Solution<long?>
     [GeneratedRegex(@"""|\\")]
     private static partial Regex EncodingRegex();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
         return isFirstSolution
-            ? lines.Select(DecodeCountDelta).Sum()
-            : lines.Select(EncodeCountDelta).Sum();
+            ? input.Strings.Select(DecodeCountDelta).Sum()
+            : input.Strings.Select(EncodeCountDelta).Sum();
     }
 
     private static long DecodeCountDelta(string line)

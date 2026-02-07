@@ -2,20 +2,20 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day10 : Solution<long?>
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
         var iterations = isFirstSolution ? 40 : 50;
-        var str = lines.First();
+        var str = input.FirstString;
         var i = 0;
         while (i < iterations)
         {

@@ -23,9 +23,9 @@ protected Solution()
             return;
         }
         
-        var testInputList =  string.IsNullOrEmpty(_inputs.TestInput)
+        var testInputList =  (string.IsNullOrEmpty(_inputs.TestInput)
             ? _inputs.Test1Inputs.Select(input => input.Split("\n").ToList()).ToList()
-            : [_inputs.TestInput.Split("\n").ToList()];
+            : [_inputs.TestInput.Split("\n").ToList()]).Select(input => new InputObject(input)).ToList();
         var expectedList = _inputs.Test1Result is not null ? [_inputs.Test1Result] : _inputs.Test1Results;
         var (success, result, iteration) = RunTest(true, testInputList, expectedList);
         if (!success)
@@ -37,7 +37,7 @@ protected Solution()
         AreInputsNew = false;
         if (string.IsNullOrEmpty(_inputs.TestInput))
         {
-            testInputList = _inputs.Test2Inputs.Select(input => input.Split("\n").ToList()).ToList();
+            testInputList = _inputs.Test2Inputs.Select(input => input.Split("\n").ToList()).Select(input => new InputObject(input)).ToList();
             AreInputsNew = true;
         }
 
@@ -48,7 +48,7 @@ protected Solution()
             ReportFailedTest(false, result, expectedList[iteration], iteration);
         }
         
-        var input = _inputs.PuzzleInput.Split("\n").ToList();
+        var input = new InputObject(_inputs.PuzzleInput.Split("\n").ToList());
         AreInputsNew = true;
         var (result1, time1) = RunSolution(true, input);
 
@@ -65,9 +65,9 @@ protected Solution()
             ConsoleColor.DarkGreen);
     }
 
-    private (TType result, long time) RunSolution(bool isPart1, List<string> input)
+    private (TType result, long time) RunSolution(bool isPart1, InputObject input)
     {
-        Func<List<string>, TType> solution = isPart1 ? FirstSolution : SecondSolution;
+        Func<InputObject, TType> solution = isPart1 ? FirstSolution : SecondSolution;
         ResetSolution();
         _stopWatch.Restart();
         var result = solution(input);
@@ -75,9 +75,9 @@ protected Solution()
         return (result, _stopWatch.ElapsedMilliseconds);
     }
 
-    private (bool success, TType result, int iteration) RunTest(bool isPart1, List<List<string>> inputList, List<TType> expectedList)
+    private (bool success, TType result, int iteration) RunTest(bool isPart1, List<InputObject> inputList, List<TType> expectedList)
     {
-        Func<List<string>, TType> solution = isPart1 ? FirstSolution : SecondSolution;
+        Func<InputObject, TType> solution = isPart1 ? FirstSolution : SecondSolution;
         for (var i = 0; i < inputList.Count; i++)
         {
             ResetSolution();
@@ -89,8 +89,8 @@ protected Solution()
         return (true, expectedList.Last(), 0);
     }
 
-    protected abstract TType FirstSolution(List<string> lines);
-    protected abstract TType SecondSolution(List<string> lines);
+    protected abstract TType FirstSolution(InputObject input);
+    protected abstract TType SecondSolution(InputObject input);
     
     protected virtual void ResetSolution()
     {
@@ -147,27 +147,4 @@ protected Solution()
             $"Test for Day{_solutionDay} part {(isPart1 ? 1 : 2)}: failed with actual={result} and expected={expectedResult}{(iteration > 0 ? $" on example #{iteration + 1}" : string.Empty)}",
             ConsoleColor.Red);
     }
-
-    protected static List<List<string>> Separate(List<string> input)
-    {
-        return [input[..input.FindIndex(string.IsNullOrEmpty)], input[(input.FindIndex(string.IsNullOrEmpty) + 1)..]];
-    }
-
-    // protected static List<int> ConvertToIntegerList(IEnumerable<string> strings) =>  strings.Select(int.Parse).ToList();
-    //
-    // protected static IEnumerable<List<int>> ConvertToIntegerLists(IEnumerable<string> strings, string separator = ",")
-    // {
-    //     var chunkedIntegers = new List<List<int>> { new() };
-    //     foreach (var str in strings)
-    //     {
-    //         if (string.IsNullOrEmpty(str)) chunkedIntegers.Add([]);
-    //         else
-    //         {
-    //             if (int.TryParse(str, out var value)) chunkedIntegers[^1].Add(value);
-    //             else chunkedIntegers.Add(str.Split(separator).Select(int.Parse).ToList());
-    //         }
-    //     }
-    //     if (chunkedIntegers.First().Count == 0) chunkedIntegers.RemoveAt(0);
-    //     return chunkedIntegers;
-    // }
 }

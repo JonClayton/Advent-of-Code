@@ -2,19 +2,19 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day14 : Solution<long?>
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var herd = lines.Select(line => new Reindeer(line)).ToList();
+        var herd = input.Strings.Select(line => new Reindeer(line)).ToList();
         if (isFirstSolution) return herd.Select(reindeer => reindeer.DistanceTraveled(2503)).Max();
         var t = 1;
         while (t <= 2503)

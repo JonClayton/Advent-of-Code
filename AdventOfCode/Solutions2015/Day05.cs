@@ -15,14 +15,14 @@ public partial class Day05 : Solution<long?>
     [GeneratedRegex("ab|cd|pq|xy")]
     private static partial Regex HasBadRegex();
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return lines.Where(IsNiceFirst).Count();
+        return input.Strings.Where(IsNiceFirst).Count();
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return lines.Where(IsNiceSecond).Count();
+        return input.Strings.Where(IsNiceSecond).Count();
     }
 
     private static bool HasBookends(string arg)

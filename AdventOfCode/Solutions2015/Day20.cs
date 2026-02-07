@@ -2,19 +2,19 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day20 : Solution<long?>
 {
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var target = long.Parse(lines[0], CultureInfo.InvariantCulture);
+        var target = long.Parse(input.FirstString, CultureInfo.InvariantCulture);
         var house = 0;
         while (true)
         {

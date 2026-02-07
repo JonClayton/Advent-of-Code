@@ -6,19 +6,19 @@ public class Day19 : Solution<long?>
     private long _currentLow = long.MaxValue;
     private List<(string, string)> _replacements = [];
 
-    protected override long? FirstSolution(List<string> lines)
+    protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(lines, true);
+        return GeneralSolution(input, true);
     }
 
-    protected override long? SecondSolution(List<string> lines)
+    protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(lines, false);
+        return GeneralSolution(input, false);
     }
 
-    private long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        var parts = Separate(lines);
+        var parts = input.Separated;
         _replacements = parts[0].Select(line => line.Split(" => ")).Select(pair => (pair[0], pair[1])).ToList();
         var molecule = parts[1][0];
         if (isFirstSolution)
