@@ -43,18 +43,13 @@ protected Solution()
 
         expectedList = _inputs.Test2Result is not null ? [_inputs.Test2Result] : _inputs.Test2Results;
         (success, result, iteration) = RunTest(false, testInputList, expectedList);
-        if (!success)
-        {
-            ReportFailedTest(false, result, expectedList[iteration], iteration);
-        }
-        
         var input = new InputObject(_inputs.PuzzleInput.Split("\n").ToList());
         AreInputsNew = true;
         var (result1, time1) = RunSolution(true, input);
-
         if (!success)
         {
             ConsoleInColor($"Solution Day{_solutionDay} part 1: {result1} ({time1}ms)", ConsoleColor.Yellow);
+            ReportFailedTest(false, result, expectedList[iteration], iteration);
             return;
         }
         
