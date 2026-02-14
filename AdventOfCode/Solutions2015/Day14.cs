@@ -29,6 +29,11 @@ public class Day14 : Solution<long?>
 
     private class Reindeer
     {
+        public long Score { get; set; }
+        private int Endurance { get; }
+        private int Rest { get; }
+        private int Speed { get; }
+
         public Reindeer(string input)
         {
             var chunks = input.Split(" ");
@@ -36,12 +41,6 @@ public class Day14 : Solution<long?>
             Endurance = int.Read(chunks[6]);
             Rest = int.Read(chunks[13]);
         }
-
-        private int Endurance { get; }
-        private int Speed { get; }
-        private int Rest { get; }
-
-        public long Score { get; set; }
 
         public long DistanceTraveled(int seconds)
         {

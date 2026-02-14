@@ -4,15 +4,8 @@ public partial class Day21 : Solution<long?>
 {
     private const int Budget = 100;
 
-
-    private static readonly Dictionary<string, Item> Weapons = new()
-    {
-        { "Dagger", new Item(8, 4, 0) },
-        { "WarHammer", new Item(10, 5, 0) },
-        { "ShortSword", new Item(25, 6, 0) },
-        { "Longsword", new Item(40, 7, 0) },
-        { "GreatAxe", new Item(75, 8, 0) }
-    };
+    [GeneratedRegex(Utilities.RegexForNumberFind)]
+    private static partial Regex NumsRegex();
 
     private static readonly Dictionary<string, Item> Armor = new()
     {
@@ -36,8 +29,14 @@ public partial class Day21 : Solution<long?>
         { "empty left", new Item(0, 0, 0) }
     };
 
-    [GeneratedRegex(Utilities.RegexForNumberFind)]
-    private static partial Regex NumsRegex();
+    private static readonly Dictionary<string, Item> Weapons = new()
+    {
+        { "Dagger", new Item(8, 4, 0) },
+        { "WarHammer", new Item(10, 5, 0) },
+        { "ShortSword", new Item(25, 6, 0) },
+        { "Longsword", new Item(40, 7, 0) },
+        { "GreatAxe", new Item(75, 8, 0) }
+    };
 
     protected override long? FirstSolution(InputObject input)
     {

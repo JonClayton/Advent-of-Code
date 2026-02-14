@@ -2,6 +2,16 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day16 : Solution<long?>
 {
+    private static readonly Dictionary<string, int> ExactPossessions = new()
+    {
+        { "children", 3 },
+        { "samoyeds", 2 },
+        { "akitas", 0 },
+        { "vizslas", 0 },
+        { "cars", 2 },
+        { "perfumes", 1 }
+    };
+
     private static readonly Dictionary<string, int> ExpectedPossessions = new()
     {
         { "children", 3 },
@@ -16,26 +26,16 @@ public class Day16 : Solution<long?>
         { "perfumes", 1 }
     };
 
-    private static readonly Dictionary<string, int> ExactPossessions = new()
+    private static readonly Dictionary<string, int> GreaterPossessions = new()
     {
-        { "children", 3 },
-        { "samoyeds", 2 },
-        { "akitas", 0 },
-        { "vizslas", 0 },
-        { "cars", 2 },
-        { "perfumes", 1 }
+        { "trees", 3 },
+        { "cats", 7 }
     };
 
     private static readonly Dictionary<string, int> LesserPossessions = new()
     {
         { "goldfish", 5 },
         { "pomeranians", 3 }
-    };
-
-    private static readonly Dictionary<string, int> GreaterPossessions = new()
-    {
-        { "trees", 3 },
-        { "cats", 7 }
     };
 
     protected override long? FirstSolution(InputObject input)
@@ -77,6 +77,9 @@ public class Day16 : Solution<long?>
 
     private class Sue
     {
+        public int Number { get; }
+        public Dictionary<string, int> Possessions { get; } = new();
+
         public Sue(string input)
         {
             var firstColon = input.IndexOf(':');
@@ -88,9 +91,5 @@ public class Day16 : Solution<long?>
                 Possessions.Add(split[0].Trim(), int.Read(split[1]));
             }
         }
-
-        public int Number { get; }
-
-        public Dictionary<string, int> Possessions { get; } = new();
     }
 }

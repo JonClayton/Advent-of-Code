@@ -41,6 +41,12 @@ public class Day15 : Solution<long?>
 
     private class Ingredient
     {
+        public int Calories { get; }
+        public int Capacity { get; }
+        public int Durability { get; }
+        public int Flavor { get; }
+        public int Texture { get; }
+        
         public Ingredient(string input)
         {
             var chunks = input.Split(" ").Select(chunk => chunk.Trim(',')).ToList();
@@ -50,24 +56,17 @@ public class Day15 : Solution<long?>
             Texture = int.Read(chunks[8]);
             Calories = int.Read(chunks[10]);
         }
-
-        public int Capacity { get; }
-        public int Durability { get; }
-        public int Flavor { get; }
-        public int Texture { get; }
-        public int Calories { get; }
     }
 
     private class Recipe(Dictionary<Ingredient, int> ingredients)
     {
+        public int Calories => Ingredients.Sum(item => item.Value * item.Key.Calories);
+        public Dictionary<Ingredient, int> Ingredients { get; } = ingredients;
+        
         public Recipe() : this(new Dictionary<Ingredient, int>())
         {
         }
-
-        public Dictionary<Ingredient, int> Ingredients { get; } = ingredients;
-
-        public int Calories => Ingredients.Sum(item => item.Value * item.Key.Calories);
-
+        
         public long Score()
         {
             long total = 1;

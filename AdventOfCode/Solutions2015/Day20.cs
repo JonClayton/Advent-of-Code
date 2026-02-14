@@ -24,16 +24,6 @@ public class Day20 : Solution<long?>
         }
     }
 
-    private static long FirstScore(long num)
-    {
-        return Utilities.Factor(num).Select(factor => num / factor * 10).Sum();
-    }
-
-    private static long SecondScore(long num)
-    {
-        return FactorsWithComplementUnder50(num).Select(factor => factor * 11).Sum();
-    }
-
     private static List<long> FactorsWithComplementUnder50(long num)
     {
         var factors = new List<long>();
@@ -47,5 +37,15 @@ public class Day20 : Solution<long?>
             }
 
         return factors;
+    }
+    
+    private static long FirstScore(long num)
+    {
+        return Utilities.Factor(num).Select(factor => num / factor * 10).Sum();
+    }
+
+    private static long SecondScore(long num)
+    {
+        return FactorsWithComplementUnder50(num).Select(factor => factor * 11).Sum();
     }
 }

@@ -2,18 +2,14 @@ namespace AdventOfCode.Solutions2015;
 
 public partial class Day05 : Solution<long?>
 {
-    private readonly Regex _regex1 = HasVowelsRegex();
-    private readonly Regex _regex2 = HasPairRegex();
-    private readonly Regex _regex3 = HasBadRegex();
-
-    [GeneratedRegex("a|e|i|o|u")]
-    private static partial Regex HasVowelsRegex();
+    [GeneratedRegex("ab|cd|pq|xy")]
+    private static partial Regex HasBadRegex();
 
     [GeneratedRegex(@"(.)\1")]
     private static partial Regex HasPairRegex();
 
-    [GeneratedRegex("ab|cd|pq|xy")]
-    private static partial Regex HasBadRegex();
+    [GeneratedRegex("a|e|i|o|u")]
+    private static partial Regex HasVowelsRegex();
 
     protected override long? FirstSolution(InputObject input)
     {
@@ -53,13 +49,13 @@ public partial class Day05 : Solution<long?>
         return false;
     }
 
+    private static bool IsNiceFirst(string arg)
+    {
+        return !HasBadRegex().IsMatch(arg) && HasPairRegex().IsMatch(arg) && HasVowelsRegex().Count(arg) > 2;
+    }
+
     private static bool IsNiceSecond(string arg)
     {
         return HasBookends(arg) && HasTwinPair(arg);
-    }
-
-    private bool IsNiceFirst(string arg)
-    {
-        return !_regex3.IsMatch(arg) && _regex2.IsMatch(arg) && _regex1.Count(arg) > 2;
     }
 }
