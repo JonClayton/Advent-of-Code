@@ -4,19 +4,19 @@ public class Day13 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var relationships = input.Strings.Select(line => new Relationship(line)).ToList();
         var guests = relationships.Select(relationship => relationship.Person).ToHashSet();
-        if (!isFirstSolution)
+        if (isSecondSolution)
         {
             relationships.AddRange(guests.Select(guest => new Relationship($"Me . . 0 {guest}")));
             relationships.AddRange(guests.Select(guest => new Relationship($"{guest} . . 0 Me")));

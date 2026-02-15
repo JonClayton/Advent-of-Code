@@ -10,23 +10,23 @@ public partial class Day11 : Solution<string>
 
     protected override string FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override string SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static string GeneralSolution(InputObject input, bool isFirstSolution)
+    private static string GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var password = input.FirstString;
         while (true)
         {
             password = Increment(password);
             if (!IsValid(password)) continue;
-            if (!isFirstSolution)
-                isFirstSolution = true;
+            if (isSecondSolution)
+                isSecondSolution = false;
             else
                 return password;
             // return 0;

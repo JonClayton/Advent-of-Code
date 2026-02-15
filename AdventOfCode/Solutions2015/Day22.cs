@@ -9,17 +9,17 @@ public partial class Day22 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input.Strings, true);
+        return GeneralSolution(input.Strings);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input.Strings, false);
+        return GeneralSolution(input.Strings, true);
     }
 
-    private long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private long GeneralSolution(List<string> lines, bool isSecondSolution = false)
     {
-        if (isFirstSolution) Console.WriteLine("First solution");
+        if (isSecondSolution) Console.WriteLine("First solution");
         var nums = lines.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
         var hitPoints = nums[0];
         var wizard = hitPoints == 14 ? new Character([], 10, 0, 0, 250) : new Character([], 50, 0, 0, 500);

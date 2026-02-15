@@ -7,15 +7,15 @@ public class Day18 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private long GeneralSolution(InputObject input, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         _lightGrid =
             new MapWithNeighbors<LocationWithNeighbors<bool>, bool>(input.Strings,
@@ -25,28 +25,28 @@ public class Day18 : Solution<long?>
             Vector2.Zero, Vector2.UnitX * (_lightGrid.XRange - 1), Vector2.UnitY * (_lightGrid.YRange - 1),
             Vector2.UnitX * (_lightGrid.XRange - 1) + Vector2.UnitY * (_lightGrid.YRange - 1)
         ];
-        if (!isFirstSolution)
+        if (isSecondSolution)
             foreach (var vector in _corners)
                 _lightGrid.Locations[vector].Value = true;
         var iterations = _lightGrid.XRange == 6 ? 5 : 100;
         while (iterations > 0)
         {
             iterations--;
-            var updates = CalculateUpdates(isFirstSolution);
+            var updates = CalculateUpdates(isSecondSolution);
             ExecuteUpdate(updates);
         }
 
         return _lightGrid.Locations.Values.Count(location => location.Value);
     }
 
-    private List<Vector2> CalculateUpdates(bool isFirst)
+    private List<Vector2> CalculateUpdates(bool isSecondSolution)
     {
         return _lightGrid.Locations.Values.Where(IsStateChanged)
             .Select(location => location.Coordinates).ToList();
 
         bool IsStateChanged(LocationWithNeighbors<bool> locationWithNeighbors)
         {
-            if (!isFirst && _corners.Contains(locationWithNeighbors.Coordinates))
+            if (isSecondSolution && _corners.Contains(locationWithNeighbors.Coordinates))
                 return !locationWithNeighbors.Value;
             var countNeighborsOn = locationWithNeighbors.Neighbors.Values.Count(neighbor => neighbor.Value);
             if (countNeighborsOn == 3) return !locationWithNeighbors.Value;

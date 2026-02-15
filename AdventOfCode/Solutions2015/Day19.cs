@@ -8,20 +8,20 @@ public class Day19 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private long GeneralSolution(InputObject input, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var parts = input.Separated;
         _replacements = parts[0].Select(line => line.Split(" => ")).Select(pair => (pair[0], pair[1])).ToList();
         var molecule = parts[1][0];
-        if (isFirstSolution)
+        if (!isSecondSolution)
             return _replacements.Aggregate(new HashSet<string>(),
                 (set, replacement) => set.AddRangeAndReturn(new Regex(replacement.Item1).Matches(molecule)
                     .Select(match =>

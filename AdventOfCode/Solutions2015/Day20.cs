@@ -4,22 +4,22 @@ public class Day20 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var target = long.Parse(input.FirstString, CultureInfo.InvariantCulture);
         var house = 0;
         while (true)
         {
             house++;
-            var result = isFirstSolution ? FirstScore(house) : SecondScore(house);
+            var result = isSecondSolution ? SecondScore(house) : FirstScore(house);
             if (result >= target) return house;
         }
     }

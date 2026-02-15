@@ -4,21 +4,21 @@ public class Day15 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var ingredients = input.Strings.Select(line => new Ingredient(line)).ToList();
         var recipes = PopulateRecipes(ingredients, [new Recipe()]);
-        return isFirstSolution
-            ? recipes.Max(recipe => recipe.Score())
-            : recipes.Where(recipe => recipe.Calories == 500).Max(recipe => recipe.Score());
+        return isSecondSolution
+            ? recipes.Where(recipe => recipe.Calories == 500).Max(recipe => recipe.Score())
+            : recipes.Max(recipe => recipe.Score());
     }
 
     private static List<Recipe> PopulateRecipes(List<Ingredient> ingredients, List<Recipe> recipes)

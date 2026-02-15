@@ -4,18 +4,18 @@ public class Day14 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var herd = input.Strings.Select(line => new Reindeer(line)).ToList();
-        if (isFirstSolution) return herd.Select(reindeer => reindeer.DistanceTraveled(2503)).Max();
+        if (!isSecondSolution) return herd.Select(reindeer => reindeer.DistanceTraveled(2503)).Max();
         var t = 1;
         while (t <= 2503)
         {

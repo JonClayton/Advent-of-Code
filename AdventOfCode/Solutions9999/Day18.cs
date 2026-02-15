@@ -13,8 +13,8 @@ public class Day18 : Solution<long?>
         return GeneralSolution(input.Strings, false);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isFirstSolution)
+    private static long GeneralSolution(List<string> lines, bool isSecondSolution = false)
     {
-        return isFirstSolution ? 42 : lines.Count;
+        return isSecondSolution ? 42 : lines.Count;
     }
 }

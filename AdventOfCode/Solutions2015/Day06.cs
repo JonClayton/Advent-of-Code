@@ -31,10 +31,10 @@ public partial class Day06 : Solution<long?>
             action(instruction.Action, x, y);
     }
 
-    private long GeneralSolution(bool isFirstSolution)
+    private long GeneralSolution(bool isSecondSolution)
     {
         _instructions.ForEach(instruction =>
-            FollowInstruction(instruction, isFirstSolution ? PerformAction1 : PerformAction2));
+            FollowInstruction(instruction, isSecondSolution ? PerformAction1 : PerformAction2));
         return _lightGrid.Locations.Sum(pair => pair.Value.Value);
     }
 

@@ -4,15 +4,15 @@ public class Day09 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var pairs = input.Strings.Select(line => new CityPair(line)).ToList();
         var pairDistances =
@@ -25,7 +25,7 @@ public class Day09 : Solution<long?>
                 newList.Add(next);
                 return newList;
             })[1..^1]).ToList();
-        return Utilities.FindMaxMinLookup(segments, pairDistances, !isFirstSolution);
+        return Utilities.FindMaxMinLookup(segments, pairDistances, isSecondSolution);
     }
 
     private class CityPair

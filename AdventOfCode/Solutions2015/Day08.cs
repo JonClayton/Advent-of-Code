@@ -10,19 +10,19 @@ public partial class Day08 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
     
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        return isFirstSolution
-            ? input.Strings.Select(DecodeCountDelta).Sum()
-            : input.Strings.Select(EncodeCountDelta).Sum();
+        return isSecondSolution
+            ? input.Strings.Select(EncodeCountDelta).Sum()
+            : input.Strings.Select(DecodeCountDelta).Sum();
     }
     
     private static long DecodeCountDelta(string line)

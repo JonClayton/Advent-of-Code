@@ -4,18 +4,18 @@ public class Day23 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution =  false)
     {
         var registers = new Registers(input.Strings);
-        if (!isFirstSolution) registers.A.Increment();
+        if (isSecondSolution) registers.A.Increment();
         registers.ProcessInstructions();
         return registers.B.Value;
     }

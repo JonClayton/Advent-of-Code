@@ -4,19 +4,19 @@ public class Day17 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var sizes = input.Strings.Select(int.Read).ToList();
         var liters = sizes.Count > 5 ? 150 : 25;
-        if (isFirstSolution) return EvaluateTree(sizes, liters);
+        if (!isSecondSolution) return EvaluateTree(sizes, liters);
         var unitLimit = 0;
         while (true)
         {

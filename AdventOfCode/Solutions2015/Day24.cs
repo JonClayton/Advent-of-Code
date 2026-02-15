@@ -4,19 +4,19 @@ public class Day24 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var isTargetHit = false;
         var packages = input.Longs.OrderDescending().ToList();
-        var target = packages.Sum() / (isFirstSolution ? 3 : 4);
+        var target = packages.Sum() / (isSecondSolution ? 4 : 3);
         var sets = new List<HashSet<long>>{new()};
         while (!isTargetHit) sets = sets.SelectMany(Permutate).ToList();
         return sets.Where(set => set.Sum() == target).Select(item => item.Product()).Min();

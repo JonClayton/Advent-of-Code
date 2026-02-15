@@ -4,17 +4,17 @@ public class Day10 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var iterations = isFirstSolution ? 40 : 50;
+        var iterations = isSecondSolution ? 50 : 40;
         var str = input.FirstString;
         var i = 0;
         while (i < iterations)

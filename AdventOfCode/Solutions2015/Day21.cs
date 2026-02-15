@@ -40,24 +40,24 @@ public partial class Day21 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isFirstSolution)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var nums = input.Strings.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
         var hitPoints = nums[0];
-        var builds = isFirstSolution
-            ? GetBuildsOrderedByCost(Budget)
-            : GetBuildsOrderedByCost(int.MaxValue).OrderByDescending(items => items.Sum(item => item.Cost)).ToList();
+        var builds = isSecondSolution
+            ? GetBuildsOrderedByCost(int.MaxValue).OrderByDescending(items => items.Sum(item => item.Cost)).ToList()
+            : GetBuildsOrderedByCost(Budget);
         var characterHitPoints = hitPoints == 12 ? 8 : 100;
         return builds
-            .First(build => isFirstSolution == new Battle(new Character(build, characterHitPoints),
+            .First(build => !isSecondSolution == new Battle(new Character(build, characterHitPoints),
                 new Character([], hitPoints, nums[1], nums[2])).IsWonByHero()).Sum(item => item.Cost);
     }
 

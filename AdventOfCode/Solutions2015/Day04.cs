@@ -10,28 +10,28 @@ public class Day04 : Solution<long?>
 
     protected override long? FirstSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, false);
+        return GeneralSolution(input, true);
     }
 
-    private long GeneralSolution(InputObject input, bool isFirstSolution)
+    private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var key  = input.FirstString;
-        var result = isFirstSolution ? 0 : _part1Result;
+        var result = isSecondSolution ? _part1Result : 0;
         while (!IsValid(UseBrokenHashAlgorithm(result))) result++;
-        if (isFirstSolution) _part1Result = result;
+        if (!isSecondSolution) _part1Result = result;
         return result;
 
         bool IsValid(byte[] bytes)
         {
             return bytes[0] == ByteZero && bytes[1] == ByteZero &&
-                   (isFirstSolution
-                       ? Convert.ToHexString(bytes[2..3]).StartsWith('0')
-                       : bytes[2] == ByteZero);
+                   (isSecondSolution
+                       ? bytes[2] == ByteZero
+                       : Convert.ToHexString(bytes[2..3]).StartsWith('0'));
         }
 
         [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
