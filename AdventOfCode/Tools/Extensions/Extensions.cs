@@ -7,10 +7,10 @@ public static class Extensions
         return nums.Aggregate((long)1, (i, i1) => i * i1);
     }
 
-    public static bool Equals(this List<int> a, List<int> b)
-    {
-        return a.Count == b.Count && a.Select((item, index) => b[index] == item).All(same => same);
-    }
+    // public static bool Equals(this List<int> a, List<int> b)
+    // {
+    //     return a.Count == b.Count && a.Select((item, index) => b[index] == item).All(same => same);
+    // }
 
     extension<TType>(HashSet<TType> hashSet)
     {
@@ -43,10 +43,10 @@ public static class Extensions
         }
     }
 
-    // public static int Product(this IEnumerable<int> nums)
-    // {
-    //     return nums.Aggregate(1, (i, i1) => i * i1);
-    // }
+    public static int Product(this IEnumerable<int> nums)
+    {
+        return nums.Aggregate(1, (i, i1) => i * i1);
+    }
 
     // public static int ToInteger(this List<int> nums)
     // {

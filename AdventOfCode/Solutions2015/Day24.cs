@@ -14,6 +14,25 @@ public class Day24 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isFirstSolution)
     {
-        return isFirstSolution ? 42 : input.Strings.Count;
+        var isTargetHit = false;
+        var packages = input.Longs.OrderDescending().ToList();
+        var target = packages.Sum() / (isFirstSolution ? 3 : 4);
+        var sets = new List<HashSet<long>>{new()};
+        while (!isTargetHit) sets = sets.SelectMany(Permutate).ToList();
+        return sets.Where(set => set.Sum() == target).Select(item => item.Product()).Min();
+        
+        IEnumerable<HashSet<long>> Permutate(HashSet<long> set)
+        {
+            var remainingToTarget = target - set.Sum();
+            if (packages.Contains(remainingToTarget))
+            {
+                isTargetHit = true;
+                return [[..set, remainingToTarget]];
+            }
+
+            if (isTargetHit) return [];
+            return packages.Where(item => set.Count == 0 || (set.Last() > item && remainingToTarget > item))
+                    .Select(item => new HashSet<long>(set) { item });
+        }
     }
 }

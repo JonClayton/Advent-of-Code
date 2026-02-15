@@ -11,7 +11,9 @@ public class InputObject(List<string> input)
     
     public List<string> Strings => input;
     
-    // public List<int> Integers => input.Select(int.Parse).ToList();
+    public List<int> Integers => input.Select(int.Parse).ToList();
+    
+    public List<long> Longs => input.Select(long.Parse).ToList();
     //
     // public List<List<int>> IntegerLists
     // {

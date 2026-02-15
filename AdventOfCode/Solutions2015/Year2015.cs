@@ -28,8 +28,8 @@ public class Year2015 : YearBase
         // new Day20().Run(); // 1676
         // new Day21().Run(); // 2
         // new Day22().Run(true); // unsolved
-        new Day23().Run(); // unsolved
-        // new Day24().Run(true); // unsolved
+        // new Day23().Run(); // 0
+        new Day24().Run(); // 253
         // new Day25().Run(true); // unsolved
     }
 }
