@@ -25,8 +25,7 @@ public partial class Day21 : Solution<long?>
         { "A1", new Item(20, 0, 1) },
         { "A2", new Item(40, 0, 2) },
         { "A3", new Item(80, 0, 3) },
-        { "empty right", new Item(0, 0, 0) },
-        { "empty left", new Item(0, 0, 0) }
+        { "Empty", new Item(0, 0, 0) },
     };
 
     private static readonly Dictionary<string, Item> Weapons = new()
@@ -50,27 +49,30 @@ public partial class Day21 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var nums = input.Strings.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
-        var hitPoints = nums[0];
+        var inputs = input.Strings.Select(line => int.Read(NumsRegex().Match(line).Value)).ToList();
+        var hitPoints = inputs[0];
         var builds = isSecondSolution
-            ? GetBuildsOrderedByCost(int.MaxValue).OrderByDescending(items => items.Sum(item => item.Cost)).ToList()
-            : GetBuildsOrderedByCost(Budget);
+            ? GetBuilds(isSecondSolution).OrderByDescending(items => items.Sum(item => item.Cost)).ToList()
+            : GetBuilds().OrderBy(items => items.Sum(item => item.Cost)).ToList();
         var characterHitPoints = hitPoints == 12 ? 8 : 100;
         return builds
             .First(build => !isSecondSolution == new Battle(new Character(build, characterHitPoints),
-                new Character([], hitPoints, nums[1], nums[2])).IsWonByHero()).Sum(item => item.Cost);
+                new Character([], hitPoints, inputs[1], inputs[2])).IsWonByHero()).Sum(item => item.Cost);
     }
 
-    private static List<List<Item>> GetBuildsOrderedByCost(int budget)
+    private static IEnumerable<List<Item>> GetBuilds(bool isMaxBudget = false)
     {
-        return (
-            from weapon in Weapons
+        var ringSets = Rings.Select(ring => ring)
+            .SelectMany(ring1 => Rings.Where(ring => ring.Key != ring1.Key)
+                .Select(ring2 => new List<Item> { ring1.Value, ring2.Value }))
+            .ToList();
+        ringSets.Add([Rings["Empty"], Rings["Empty"]]);
+        return from weapon in Weapons
             from armor in Armor
-            from ring1 in Rings
-            from ring2 in Rings
-            select new List<Item> { weapon.Value, armor.Value, ring1.Value, ring2.Value }
+            from rings in ringSets
+            select new List<Item> { weapon.Value, armor.Value, rings[0], rings[1] }
             into build
-            where build.Sum(item => item.Cost) <= budget
-            select build).Where(items => items[2] != items[3]).OrderBy(build => build.Sum(item => item.Cost)).ToList();
+            where isMaxBudget || build.Sum(item => item.Cost) <= Budget
+            select build;
     }
 }
