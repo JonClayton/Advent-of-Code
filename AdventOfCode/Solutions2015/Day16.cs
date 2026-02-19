@@ -77,9 +77,6 @@ public class Day16 : Solution<long?>
 
     private class Sue
     {
-        public int Number { get; }
-        public Dictionary<string, int> Possessions { get; } = new();
-
         public Sue(string input)
         {
             var firstColon = input.IndexOf(':');
@@ -91,5 +88,8 @@ public class Day16 : Solution<long?>
                 Possessions.Add(split[0].Trim(), int.Read(split[1]));
             }
         }
+
+        public int Number { get; }
+        public Dictionary<string, int> Possessions { get; } = new();
     }
 }

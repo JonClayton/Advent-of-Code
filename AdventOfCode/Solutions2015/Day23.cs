@@ -12,7 +12,7 @@ public class Day23 : Solution<long?>
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution =  false)
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         var registers = new Registers(input.Strings);
         if (isSecondSolution) registers.A.Increment();
@@ -22,9 +22,9 @@ public class Day23 : Solution<long?>
 
     private class Registers
     {
-        public readonly Register B = new();
-        public readonly Register A = new();
         private readonly List<(string, Register, int)> _instructions;
+        public readonly Register A = new();
+        public readonly Register B = new();
 
         public Registers(List<string> lines)
         {
@@ -49,10 +49,12 @@ public class Day23 : Solution<long?>
                         instruction.Item2.Increment();
                         break;
                     default:
-                        if (instruction.Item1 == "jmp" || (instruction.Item1 == "jie" && instruction.Item2.Value % 2 == 0) ||
+                        if (instruction.Item1 == "jmp" ||
+                            (instruction.Item1 == "jie" && instruction.Item2.Value % 2 == 0) ||
                             instruction is { Item1: "jio", Item2.Value: 1 }) index += instruction.Item3 - 1;
                         break;
                 }
+
                 index++;
             }
         }
@@ -63,16 +65,28 @@ public class Day23 : Solution<long?>
             var instruction = line[..3];
             var register = line[4] == 'a' ? A : B;
             var index = line.IndexOf('-') + line.IndexOf('+') + 1;
-            if (index > 0) jump = int.Parse(line[index ..]);
+            if (index > 0) jump = int.Read(line[index ..]);
             return (instruction, register, jump);
-        } 
+        }
     }
 
     private class Register
     {
         public long Value { get; private set; }
-        public void Half() => Value = Value / 2;
-        public void Increment() => Value++;
-        public void Triple() => Value = Value * 3;
+
+        public void Half()
+        {
+            Value /= 2;
+        }
+
+        public void Increment()
+        {
+            Value++;
+        }
+
+        public void Triple()
+        {
+            Value *= 3;
+        }
     }
 }

@@ -30,14 +30,14 @@ public class Day09 : Solution<long?>
 
     private class CityPair
     {
-        public List<string> Cities { get; }
-        public long Distance { get; }
-
         public CityPair(string input)
         {
             var chunks = input.Split(" = ");
             Distance = long.Parse(chunks[1], CultureInfo.InvariantCulture);
             Cities = chunks[0].Split(" to ").ToList();
         }
+
+        public List<string> Cities { get; }
+        public long Distance { get; }
     }
 }

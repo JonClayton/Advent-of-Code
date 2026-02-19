@@ -14,7 +14,7 @@ public class Day20 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var target = long.Parse(input.FirstString, CultureInfo.InvariantCulture);
+        var target = input.Integers.First();
         var house = 0;
         while (true)
         {
@@ -38,7 +38,7 @@ public class Day20 : Solution<long?>
 
         return factors;
     }
-    
+
     private static long FirstScore(long num)
     {
         return Utilities.Factor(num).Select(factor => num / factor * 10).Sum();

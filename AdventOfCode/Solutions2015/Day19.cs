@@ -13,7 +13,7 @@ public class Day19 : Solution<long?>
 
     protected override long? SecondSolution(InputObject input)
     {
-        return GeneralSolution(input, true);
+        return GeneralSolution(input);
     }
 
     private long GeneralSolution(InputObject input, bool isSecondSolution = false)

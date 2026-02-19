@@ -1,37 +1,22 @@
 namespace AdventOfCode.Tools;
 
-public class InputObject(List<string> input)
+public partial class InputObject(List<string> input)
 {
+    [GeneratedRegex(@"-\d+|\d+")]
+    private static partial Regex ParseNumbers();
+
     public string FirstString => input.First();
+
+    public List<List<int>> IntegerLists => input
+        .Select(line => ParseNumbers().Matches(line).Select(match => int.Parse(match.Value)).ToList()).ToList();
+
+    public List<int> Integers => IntegerLists.SelectMany(line => line).ToList();
+    public List<long> Longs => Integers.Select(i => (long)i).ToList();
 
     public List<List<string>> Separated =>
     [
         input[..input.FindIndex(string.IsNullOrEmpty)], input[(input.FindIndex(string.IsNullOrEmpty) + 1)..]
     ];
-    
+
     public List<string> Strings => input;
-    
-    public List<int> Integers => input.Select(int.Parse).ToList();
-    
-    public List<long> Longs => input.Select(long.Parse).ToList();
-    //
-    // public List<List<int>> IntegerLists
-    // {
-    //     get
-    //     {
-    //         var chunkedIntegers = new List<List<int>> { new() };
-    //         foreach (var str in input)
-    //         {
-    //             if (string.IsNullOrEmpty(str)) chunkedIntegers.Add([]);
-    //             else
-    //             {
-    //                 if (int.TryParse(str, out var value)) chunkedIntegers[^1].Add(value);
-    //                 else chunkedIntegers.Add(str.Split(",").Select(int.Parse).ToList());
-    //             }
-    //         }
-    //
-    //         if (chunkedIntegers.First().Count == 0) chunkedIntegers.RemoveAt(0);
-    //         return chunkedIntegers;
-    //     }
-    // }
 }

@@ -2,8 +2,6 @@
 
 public static class Utilities
 {
-    public const string RegexForNumberFind = @"\d+";
-
     private static List<int> Factor(int number)
     {
         return Factor((long)number).Select(n => (int)n).ToList();

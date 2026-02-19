@@ -2,11 +2,11 @@ namespace AdventOfCode.Solutions2015;
 
 public partial class Day06 : Solution<long?>
 {
-    [GeneratedRegex(@"(^\D+)(\d{1,3}),(\d{1,3})\D+(\d{1,3}),(\d{1,3})$")]
-    private static partial Regex InstructionRegex();
-
     private readonly Map<Location<int>, int> _lightGrid = new(1000, 1000, () => new Location<int>(0));
     private List<Instruction> _instructions = [];
+
+    [GeneratedRegex(@"(^\D+)(\d{1,3}),(\d{1,3})\D+(\d{1,3}),(\d{1,3})$")]
+    private static partial Regex InstructionRegex();
 
     protected override long? FirstSolution(InputObject input)
     {

@@ -17,14 +17,14 @@ public partial class Day08 : Solution<long?>
     {
         return GeneralSolution(input, true);
     }
-    
+
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         return isSecondSolution
             ? input.Strings.Select(EncodeCountDelta).Sum()
             : input.Strings.Select(DecodeCountDelta).Sum();
     }
-    
+
     private static long DecodeCountDelta(string line)
     {
         return line.Length - AsciiRegex()

@@ -2,6 +2,8 @@ namespace AdventOfCode.Solutions2015;
 
 public class Day14 : Solution<long?>
 {
+    private const int TimeLimit = 2503;
+
     protected override long? FirstSolution(InputObject input)
     {
         return GeneralSolution(input);
@@ -14,10 +16,10 @@ public class Day14 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var herd = input.Strings.Select(line => new Reindeer(line)).ToList();
-        if (!isSecondSolution) return herd.Select(reindeer => reindeer.DistanceTraveled(2503)).Max();
+        var herd = input.IntegerLists.Select(line => new Reindeer(line)).ToList();
+        if (!isSecondSolution) return herd.Select(reindeer => reindeer.DistanceTraveled(TimeLimit)).Max();
         var t = 1;
-        while (t <= 2503)
+        while (t <= TimeLimit)
         {
             var scoreboard = herd.ToDictionary(reindeer => reindeer, reindeer => reindeer.DistanceTraveled(t));
             scoreboard.Where(pair => pair.Value == scoreboard.Values.Max()).ToList().ForEach(pair => pair.Key.Score++);
@@ -27,20 +29,12 @@ public class Day14 : Solution<long?>
         return herd.Select(reindeer => reindeer.Score).Max();
     }
 
-    private class Reindeer
+    private class Reindeer(List<int> input)
     {
         public long Score { get; set; }
-        private int Endurance { get; }
-        private int Rest { get; }
-        private int Speed { get; }
-
-        public Reindeer(string input)
-        {
-            var chunks = input.Split(" ");
-            Speed = int.Read(chunks[3]);
-            Endurance = int.Read(chunks[6]);
-            Rest = int.Read(chunks[13]);
-        }
+        private int Endurance { get; } = input[1];
+        private int Rest { get; } = input[2];
+        private int Speed { get; } = input[0];
 
         public long DistanceTraveled(int seconds)
         {

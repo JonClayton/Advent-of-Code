@@ -58,13 +58,6 @@ public partial class Day07 : Solution<long?>
 
     private partial class Instruction
     {
-        [GeneratedRegex("([A-Z]+)")]
-        private static partial Regex InstructionRegex();        
-        
-        public string Action { get; }
-        public List<string> Remainder { get; }
-        public string Target { get; }
-        
         public Instruction(string[] inputs)
         {
             Target = inputs[1];
@@ -72,5 +65,12 @@ public partial class Day07 : Solution<long?>
             Action = match.Success ? match.Groups[1].Value : string.Empty;
             Remainder = inputs[0].Split(Action).Select(str => str.Trim()).ToList();
         }
+
+        public string Action { get; }
+        public List<string> Remainder { get; }
+        public string Target { get; }
+
+        [GeneratedRegex("([A-Z]+)")]
+        private static partial Regex InstructionRegex();
     }
 }

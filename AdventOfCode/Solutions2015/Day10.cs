@@ -14,15 +14,8 @@ public class Day10 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var iterations = isSecondSolution ? 50 : 40;
         var str = input.FirstString;
-        var i = 0;
-        while (i < iterations)
-        {
-            str = LookAndSay(str);
-            i++;
-        }
-
+        for (var i = 0; i < (isSecondSolution ? 50 : 40); i++) str = LookAndSay(str);
         return str.Length;
     }
 

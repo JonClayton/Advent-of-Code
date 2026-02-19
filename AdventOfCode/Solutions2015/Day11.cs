@@ -29,7 +29,6 @@ public partial class Day11 : Solution<string>
                 isSecondSolution = false;
             else
                 return password;
-            // return 0;
         }
     }
 
@@ -50,7 +49,7 @@ public partial class Day11 : Solution<string>
     {
         return (char)(c + 1);
     }
-    
+
     private static string Increment(string password)
     {
         if (password.Length == 1) return Increment(password[0]).ToString();
@@ -58,7 +57,7 @@ public partial class Day11 : Solution<string>
             ? $"{password[..^1]}{Increment(password[^1])}"
             : $"{Increment(password[..^1])}a";
     }
-    
+
     private static bool IsValid(string password)
     {
         return !HasBadRegex().IsMatch(password) && HasTwoPairs(password) && HasStraight(password);

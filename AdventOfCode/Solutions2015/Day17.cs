@@ -14,13 +14,12 @@ public class Day17 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var sizes = input.Strings.Select(int.Read).ToList();
-        var liters = sizes.Count > 5 ? 150 : 25;
-        if (!isSecondSolution) return EvaluateTree(sizes, liters);
+        var liters = input.Integers.Count > 5 ? 150 : 25;
+        if (!isSecondSolution) return EvaluateTree(input.Integers, liters);
         var unitLimit = 0;
         while (true)
         {
-            var result = EvaluateTree(sizes, liters, unitLimit);
+            var result = EvaluateTree(input.Integers, liters, unitLimit);
             if (result > 0) return result;
             unitLimit++;
         }

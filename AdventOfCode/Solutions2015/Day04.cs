@@ -20,7 +20,7 @@ public class Day04 : Solution<long?>
 
     private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var key  = input.FirstString;
+        var key = input.FirstString;
         var result = isSecondSolution ? _part1Result : 0;
         while (!IsValid(UseBrokenHashAlgorithm(result))) result++;
         if (!isSecondSolution) _part1Result = result;

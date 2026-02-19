@@ -40,10 +40,6 @@ public class Day13 : Solution<long?>
 
     private class Relationship
     {
-        public string Person { get; }
-        public string Neighbor { get; }
-        public long IncrementalHappiness { get; }
-        
         public Relationship(string input)
         {
             var chunks = input.Split(" ");
@@ -51,5 +47,9 @@ public class Day13 : Solution<long?>
             Neighbor = chunks[^1].Trim('.');
             IncrementalHappiness = long.Read(chunks[3]) * (chunks[2] == "gain" ? 1 : -1);
         }
+
+        public string Person { get; }
+        public string Neighbor { get; }
+        public long IncrementalHappiness { get; }
     }
 }

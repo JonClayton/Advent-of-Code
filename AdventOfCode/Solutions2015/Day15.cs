@@ -14,7 +14,7 @@ public class Day15 : Solution<long?>
 
     private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        var ingredients = input.Strings.Select(line => new Ingredient(line)).ToList();
+        var ingredients = input.IntegerLists.Select(line => new Ingredient(line)).ToList();
         var recipes = PopulateRecipes(ingredients, [new Recipe()]);
         return isSecondSolution
             ? recipes.Where(recipe => recipe.Calories == 500).Max(recipe => recipe.Score())
@@ -39,34 +39,24 @@ public class Day15 : Solution<long?>
         return PopulateRecipes(ingredients[1..], result);
     }
 
-    private class Ingredient
+    private class Ingredient(List<int> input)
     {
-        public int Calories { get; }
-        public int Capacity { get; }
-        public int Durability { get; }
-        public int Flavor { get; }
-        public int Texture { get; }
-        
-        public Ingredient(string input)
-        {
-            var chunks = input.Split(" ").Select(chunk => chunk.Trim(',')).ToList();
-            Capacity = int.Read(chunks[2]);
-            Durability = int.Read(chunks[4]);
-            Flavor = int.Read(chunks[6]);
-            Texture = int.Read(chunks[8]);
-            Calories = int.Read(chunks[10]);
-        }
+        public int Calories { get; } = input[4];
+        public int Capacity { get; } = input[0];
+        public int Durability { get; } = input[1];
+        public int Flavor { get; } = input[2];
+        public int Texture { get; } = input[3];
     }
 
     private class Recipe(Dictionary<Ingredient, int> ingredients)
     {
-        public int Calories => Ingredients.Sum(item => item.Value * item.Key.Calories);
-        public Dictionary<Ingredient, int> Ingredients { get; } = ingredients;
-        
         public Recipe() : this(new Dictionary<Ingredient, int>())
         {
         }
-        
+
+        public int Calories => Ingredients.Sum(item => item.Value * item.Key.Calories);
+        public Dictionary<Ingredient, int> Ingredients { get; } = ingredients;
+
         public long Score()
         {
             long total = 1;
