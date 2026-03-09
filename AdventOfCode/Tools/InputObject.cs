@@ -17,6 +17,8 @@ public partial class InputObject(List<string> input)
     [
         input[..input.FindIndex(string.IsNullOrEmpty)], input[(input.FindIndex(string.IsNullOrEmpty) + 1)..]
     ];
+    
+    public List<List<string>> Split => input.Select(line => line.Split(",").Select(s => s.Trim()).ToList()).ToList();
 
     public List<string> Strings => input;
 }
