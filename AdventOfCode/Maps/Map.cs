@@ -9,7 +9,7 @@ public class Map<TType, TType2> where TType : Location<TType2>
         Locations = CreateDirectory(Enumerable.Range(0, xRange).SelectMany(x =>
             Enumerable.Range(0, yRange).Select(y => CreateLocation(x, y, ' ', _ => locationFactory()))));
     }
-    
+
     protected Map(IEnumerable<string> input, Func<char, TType> locationFactory)
     {
         var lines = input.ToList();
@@ -22,7 +22,7 @@ public class Map<TType, TType2> where TType : Location<TType2>
     public int XRange { get; }
     public int YRange { get; }
 
-    public Dictionary<Vector2, TType> Locations { get; set; }
+    public Dictionary<Vector2, TType> Locations { get; }
 
     public void SetLocationValues(TType2 value)
     {

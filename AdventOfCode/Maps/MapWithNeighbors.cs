@@ -1,8 +1,9 @@
 ﻿namespace AdventOfCode.Maps;
 
-public class MapWithNeighbors<TType, TType2> : Map<TType, TType2>  where TType : LocationWithNeighbors<TType2>
+public class MapWithNeighbors<TType, TType2> : Map<TType, TType2> where TType : LocationWithNeighbors<TType2>
 {
-    public  MapWithNeighbors(IEnumerable<string> input, Func<char, TType> locationFactory, bool assignNeighbors = false) : base(input, locationFactory)
+    public MapWithNeighbors(IEnumerable<string> input, Func<char, TType> locationFactory, bool assignNeighbors = false)
+        : base(input, locationFactory)
     {
         if (assignNeighbors) AssignNeighbors();
     }

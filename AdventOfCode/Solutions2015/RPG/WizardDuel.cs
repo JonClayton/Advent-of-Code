@@ -15,8 +15,6 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
     private int _poisonTimer;
     private int _rechargeTimer;
     private int _shieldTimer;
-    public bool? IsWizardWinner {get; private set;}
-    public long ManaConsumed {get; private set;}
 
     public WizardDuel(WizardDuel duel, Spell nextSpell) : this(new Wizard(duel.Wizard), new Combatant(duel.Monster))
     {
@@ -27,6 +25,9 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
         _shieldTimer = duel._shieldTimer;
         FightRound(nextSpell);
     }
+
+    public bool? IsWizardWinner { get; private set; }
+    public long ManaConsumed { get; private set; }
 
     private Wizard Wizard => wizard;
 
