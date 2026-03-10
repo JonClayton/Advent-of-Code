@@ -2,7 +2,7 @@ namespace AdventOfCode.Solutions2015;
 
 public partial class Day06 : Solution<long?>
 {
-    private readonly Map<Location<int>, int> _lightGrid = new(1000, 1000, () => new Location<int>(0));
+    private readonly Map<int> _lightGrid = new(1000, 1000, 0);
     private List<Instruction> _instructions = [];
 
     [GeneratedRegex(@"(^\D+)(\d{1,3}),(\d{1,3})\D+(\d{1,3}),(\d{1,3})$")]
@@ -21,7 +21,7 @@ public partial class Day06 : Solution<long?>
 
     protected override void ResetSolution()
     {
-        _lightGrid.SetLocationValues(0);
+        foreach (var key in _lightGrid.Locations.Keys) _lightGrid.Locations[key].Value = 0;
     }
 
     private static void FollowInstruction(Instruction instruction, Action<string, float, float> action)

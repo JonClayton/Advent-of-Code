@@ -1,46 +1,91 @@
 ﻿namespace AdventOfCode.Maps;
 
-public class Map<TType, TType2> where TType : Location<TType2>
+public class Map<TType>
 {
-    public Map(int xRange, int yRange, Func<TType> locationFactory)
+    private readonly TType _defaultValue = default!;
+    private Direction _direction = Direction.N;
+
+    public Map(int xRange, int yRange, TType defaultValue)
     {
-        XRange = xRange;
-        YRange = yRange;
+        _defaultValue = defaultValue;
         Locations = CreateDirectory(Enumerable.Range(0, xRange).SelectMany(x =>
-            Enumerable.Range(0, yRange).Select(y => CreateLocation(x, y, ' ', _ => locationFactory()))));
+            Enumerable.Range(0, yRange)
+                .Select(y => new Location<TType> { Coordinates = new Vector2(x, y), Value = defaultValue })));
+        CurrentLocation = Locations[Vector2.Zero];
     }
 
-    protected Map(IEnumerable<string> input, Func<char, TType> locationFactory)
+    public Map(List<List<TType>> input)
     {
-        var lines = input.ToList();
-        YRange = lines.Count;
-        XRange = lines[0].Length;
-        Locations = CreateDirectory(lines.SelectMany((line, y) =>
-            line.Select((c, x) => CreateLocation(x, y, c, locationFactory))));
+        Locations = CreateDirectory(input.SelectMany((line, y) =>
+            line.Select((value, x) => new Location<TType> { Coordinates = new Vector2(x, y), Value = value })));
+        CurrentLocation = Locations[Vector2.Zero];
+        AssignNeighbors();
     }
 
-    public int XRange { get; }
-    public int YRange { get; }
+    public Location<TType> CurrentLocation { get; private set; }
+    public Dictionary<Vector2, Location<TType>> Locations { get; }
 
-    public Dictionary<Vector2, TType> Locations { get; }
-
-    public void SetLocationValues(TType2 value)
+    public void Move(Direction direction)
     {
-        Locations.ToList().ForEach(location => location.Value.Value = value);
+        if (CurrentLocation.Neighbors.TryGetValue(direction, out var nextLocation)) CurrentLocation = nextLocation;
     }
-
-    private static TType CreateLocation(int x, int y, char c, Func<char, TType> locationFactory)
+    
+    
+    public void Move(int distance)
     {
-        var location = locationFactory(c);
-        location.Coordinates = new Vector2(x, y);
-        return location;
+        var newCoordinates = CurrentLocation.Coordinates + Vector2.Multiply(Tools.Moves[_direction], distance);
+        if (Locations.TryGetValue(newCoordinates, out var existingLocation))
+        {
+            CurrentLocation = existingLocation;
+            return;
+        }
+
+        CurrentLocation = new Location<TType> { Coordinates = newCoordinates, Value = _defaultValue };
+        Locations.Add(newCoordinates, CurrentLocation);
     }
 
-    private static Dictionary<Vector2, TType> CreateDirectory(IEnumerable<TType> locations)
+    public void RotateLeft()
+    {
+        _direction = _direction switch
+        {
+            Direction.E => Direction.N,
+            Direction.N => Direction.W,
+            Direction.W => Direction.S,
+            Direction.S => Direction.E,
+            Direction.Ne => throw new ArgumentOutOfRangeException(),
+            Direction.Nw => throw new ArgumentOutOfRangeException(),
+            Direction.Se => throw new ArgumentOutOfRangeException(),
+            Direction.Sw => throw new ArgumentOutOfRangeException(),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
+    public void RotateRight()
+    {
+        _direction = _direction switch
+        {
+            Direction.E => Direction.S,
+            Direction.N => Direction.E,
+            Direction.S => Direction.W,
+            Direction.W => Direction.N,
+            Direction.Ne => throw new ArgumentOutOfRangeException(),
+            Direction.Nw => throw new ArgumentOutOfRangeException(),
+            Direction.Se => throw new ArgumentOutOfRangeException(),
+            Direction.Sw => throw new ArgumentOutOfRangeException(),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
+    private static Dictionary<Vector2, Location<TType>> CreateDirectory(IEnumerable<Location<TType>> locations)
     {
         return locations.ToDictionary(location => location.Coordinates, location => location);
     }
 
-    // public bool TryMove(TType location, Direction direction, out TType? result) =>
-    //     Locations.TryGetValue(location.Coordinates + Tools.Moves[direction], out result);
+    private void AssignNeighbors()
+    {
+        foreach (var location in Locations.Values)
+        foreach (var (direction, vector) in Tools.Moves)
+            if (Locations.TryGetValue(location.Coordinates - vector, out var neighbor))
+                neighbor.Neighbors.Add(direction, location);
+    }
 }

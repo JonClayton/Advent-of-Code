@@ -4,35 +4,32 @@ public class Day01 : Solution<long?>
 {
     protected override long? FirstSolution(InputObject input)
     {
-        var map = new MapWithCardinalMovement();
-        map.SetDirection(MapWithCardinalMovement.Direction.N);
-        input.Split[0].ForEach(move =>
-        {
-            if (move[0..1] == "R") map.RotateRight();
-            else map.RotateLeft();
-            map.Move(int.Parse(move[1..(move.Length)]));
-        });
-        return (long)map.DistanceFromOrigin(false);
+        return GeneralSolution(input);
     }
 
     protected override long? SecondSolution(InputObject input)
     {
-        var locationsVisited = new HashSet<(int, int)>();
-        var map = new MapWithCardinalMovement();
-        map.SetDirection(MapWithCardinalMovement.Direction.N);
-        foreach (var move in input.Split[0])
+        return GeneralSolution(input, true);
+    }
+
+    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    {
+        var map = new Map<bool>(1, 1, false);
+        foreach (var move in input.Split.First())
         {
-            if (move[0..1] == "R") map.RotateRight();
+            if (move[0] == 'R') map.RotateRight();
             else map.RotateLeft();
-            var block = 0;
-            while (block < int.Parse(move[1..(move.Length)]))
+            var steps = int.Read(move[1..]);
+            while (steps > 0)
             {
+                map.CurrentLocation.Value = true;
                 map.Move(1);
-                if (!locationsVisited.Add(map.Location)) return (long)map.DistanceFromOrigin(false);
-                block++;
+                if (isSecondSolution && map.CurrentLocation.Value)
+                    return (long)Vector2.Sum(Vector2.Abs(map.CurrentLocation.Coordinates));
+                steps--;
             }
         }
 
-        return (long)map.DistanceFromOrigin(false);
+        return (long)Vector2.Sum(Vector2.Abs(map.CurrentLocation.Coordinates));
     }
 }

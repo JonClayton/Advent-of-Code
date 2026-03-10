@@ -24,8 +24,8 @@ public class Year2015 : YearBase
         new Day16().Run(); // 0
         new Day17().Run(); // 1
         new Day18().Run(); // 250
-        new Day20().Run(); // 1700
         new Day19().Run(); // 0
+        new Day20().Run(); // 1700
         new Day21().Run(); // 2
         new Day22().Run(); // 500
         new Day23().Run(); // 0

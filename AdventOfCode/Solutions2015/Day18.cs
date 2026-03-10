@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions2015;
 public class Day18 : Solution<long?>
 {
     private HashSet<Vector2> _corners = [];
-    private MapWithNeighbors<LocationWithNeighbors<bool>, bool> _lightGrid = null!;
+    private Map<bool> _lightGrid = null!;
 
     protected override long? FirstSolution(InputObject input)
     {
@@ -18,17 +18,16 @@ public class Day18 : Solution<long?>
     private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         _lightGrid =
-            new MapWithNeighbors<LocationWithNeighbors<bool>, bool>(input.Strings,
-                c => new LocationWithNeighbors<bool>(c == '#'), true);
+            new Map<bool>(input.GridInputs.Select(line => line.Select(c => c == '#').ToList()).ToList());
         _corners =
         [
-            Vector2.Zero, Vector2.UnitX * (_lightGrid.XRange - 1), Vector2.UnitY * (_lightGrid.YRange - 1),
-            Vector2.UnitX * (_lightGrid.XRange - 1) + Vector2.UnitY * (_lightGrid.YRange - 1)
+            Vector2.Zero, Vector2.UnitX * (input.Strings.First().Length - 1), Vector2.UnitY * (input.Strings.Count - 1),
+            Vector2.UnitX * (input.Strings.First().Length - 1) + Vector2.UnitY * (input.Strings.Count - 1)
         ];
         if (isSecondSolution)
             foreach (var vector in _corners)
                 _lightGrid.Locations[vector].Value = true;
-        var iterations = _lightGrid.XRange == 6 ? 5 : 100;
+        var iterations = input.Strings.First().Length == 6 ? 5 : 100;
         while (iterations > 0)
         {
             iterations--;
@@ -44,7 +43,7 @@ public class Day18 : Solution<long?>
         return _lightGrid.Locations.Values.Where(IsStateChanged)
             .Select(location => location.Coordinates).ToList();
 
-        bool IsStateChanged(LocationWithNeighbors<bool> locationWithNeighbors)
+        bool IsStateChanged(Location<bool> locationWithNeighbors)
         {
             if (isSecondSolution && _corners.Contains(locationWithNeighbors.Coordinates))
                 return !locationWithNeighbors.Value;
