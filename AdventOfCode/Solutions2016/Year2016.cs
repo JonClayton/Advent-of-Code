@@ -4,8 +4,8 @@ public class Year2016 : YearBase
 {
     protected override void RunAllSolutions()
     {
-        new Day01().Run();
-        new Day02().Run();
+        new Day01().Run(); // 0
+        new Day02().Run(); // 0
         new Day03().Run(true);
         new Day04().Run(true);
         new Day05().Run(true);

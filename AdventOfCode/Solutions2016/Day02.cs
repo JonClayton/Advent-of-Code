@@ -1,8 +1,7 @@
 namespace AdventOfCode.Solutions2016;
 
-public class Day02 : Solution<long?>
+public class Day02 : Solution<string>
 {
-    private static readonly Map<char> Keyboard = new ([['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']]);
     private static readonly Dictionary<char, Direction> Directions = new()
     {
         { 'U', Direction.N },
@@ -10,25 +9,25 @@ public class Day02 : Solution<long?>
         { 'R', Direction.E },
         { 'L', Direction.W },
     };
-    
-    protected override long? FirstSolution(InputObject input)
+
+    protected override string FirstSolution(InputObject input)
     {
-        return long.Read(string.Concat(input.Strings.Select(line => line.Select(c => Directions[c])).Select(ApplyMoves)));
+        var keyboard = new Map<char>([['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']], new Vector2(1, 1));
+        return GeneralSolution(input, keyboard);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override string SecondSolution(InputObject input)
     {
-        return GeneralSolution(input.Strings, false);
+        var keyboard = new Map<char>([['D'], ['A','B','C'], ['5','6','7', '8', '9'], ['2', '3', '4'],['1']], new Vector2(-2, 0), true);
+        return GeneralSolution(input, keyboard);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isSecondSolution = false)
+    private static string GeneralSolution(InputObject input, Map<char> keyboard)
     {
-        return isSecondSolution ? 42 : lines.Count;
-    }
-
-    private static char ApplyMoves(IEnumerable<Direction> moves)
-    {
-        foreach (var move in moves) Keyboard.Move(move);
-        return '1';
+        return string.Concat(input.Strings.Select(line => line.Select(c => Directions[c])).Select(moves =>
+        {
+            foreach (var move in moves) keyboard.Move(move);
+            return keyboard.CurrentLocation.Value;
+        }));
     }
 }

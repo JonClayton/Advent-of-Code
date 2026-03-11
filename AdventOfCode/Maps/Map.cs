@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode.Maps;
+﻿using System.Collections.Specialized;
+
+namespace AdventOfCode.Maps;
 
 public class Map<TType>
 {
@@ -14,22 +16,26 @@ public class Map<TType>
         CurrentLocation = Locations[Vector2.Zero];
     }
 
-    public Map(List<List<TType>> input)
+    public Map(List<List<TType>> input, Vector2 startLocation, bool isCentered = false)
     {
+        var yOffset = isCentered ? input.Count / 2 : 0;
         Locations = CreateDirectory(input.SelectMany((line, y) =>
-            line.Select((value, x) => new Location<TType> { Coordinates = new Vector2(x, y), Value = value })));
-        CurrentLocation = Locations[Vector2.Zero];
+        {
+            var xOffset =  isCentered ? line.Count / 2 : 0;
+            return line.Select((value, x) => new Location<TType>
+                { Coordinates = new Vector2(x- xOffset, y - yOffset), Value = value });
+        }));
+        CurrentLocation = Locations[startLocation];
         AssignNeighbors();
     }
 
-    public Location<TType> CurrentLocation { get; private set; }
+    public Location<TType> CurrentLocation { get; set; }
     public Dictionary<Vector2, Location<TType>> Locations { get; }
 
     public void Move(Direction direction)
     {
         if (CurrentLocation.Neighbors.TryGetValue(direction, out var nextLocation)) CurrentLocation = nextLocation;
     }
-    
     
     public void Move(int distance)
     {
@@ -42,6 +48,18 @@ public class Map<TType>
 
         CurrentLocation = new Location<TType> { Coordinates = newCoordinates, Value = _defaultValue };
         Locations.Add(newCoordinates, CurrentLocation);
+    }
+
+    public void Print()
+    {
+        var topRow = Locations.Keys.Select(coordinates => coordinates.Y).Max();
+        var bottomRow = Locations.Keys.Select(coordinates => coordinates.X).Min();
+        var lastColumn = (int)Locations.Keys.Select(coordinates => coordinates.Y).Max();
+        var firstColumn = (int)Locations.Keys.Select(coordinates => coordinates.Y).Min();
+        for (var y = topRow; y >= bottomRow; y--)
+            Console.WriteLine(string.Join("",
+                Enumerable.Range(firstColumn, lastColumn - firstColumn + 1).Select(x =>
+                    Locations.TryGetValue(new Vector2(x, y), out var value) ? value.Value : _defaultValue)));
     }
 
     public void RotateLeft()

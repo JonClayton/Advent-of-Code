@@ -18,7 +18,7 @@ public class Day18 : Solution<long?>
     private long GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
         _lightGrid =
-            new Map<bool>(input.GridInputs.Select(line => line.Select(c => c == '#').ToList()).ToList());
+            new Map<bool>(input.GridInputs.Select(line => line.Select(c => c == '#').ToList()).ToList(), Vector2.Zero);
         _corners =
         [
             Vector2.Zero, Vector2.UnitX * (input.Strings.First().Length - 1), Vector2.UnitY * (input.Strings.Count - 1),
