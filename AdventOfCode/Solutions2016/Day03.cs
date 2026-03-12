@@ -11,7 +11,7 @@ public class Day03 : Solution<long?>
     {
         return GeneralSolution(input.IntegerLists.Chunk(3).SelectMany(chunk => new List<List<int>>
         {
-            new() { chunk[0][0], chunk[1][0], chunk[2][0] }, 
+            new() { chunk[0][0], chunk[1][0], chunk[2][0] },
             new() { chunk[0][1], chunk[1][1], chunk[2][1] },
             new() { chunk[0][2], chunk[1][2], chunk[2][2] }
         }));
@@ -19,6 +19,6 @@ public class Day03 : Solution<long?>
 
     private static long GeneralSolution(IEnumerable<List<int>> lines)
     {
-        return lines.Count(line => line.All(i => i < (float)line.Sum() / 2));
+        return lines.Count(line => line.All(i => i < line.Sum() / 2.0));
     }
 }
