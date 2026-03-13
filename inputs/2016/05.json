@@ -1,6 +1,6 @@
 {
-  "puzzle_input": "xxx",
-  "test_input": "xxx",
-  "test_1_result": 42,
-  "test_2_result": 42
+  "puzzle_input": "ffykfhsq",
+  "test_input": "abc",
+  "test_1_result": "18f47a30",
+  "test_2_result": "05ace8e3"
 }

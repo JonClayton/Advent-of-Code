@@ -7,8 +7,8 @@ public class Year2016 : YearBase
         new Day01().Run(true); // 0
         new Day02().Run(true); // 0
         new Day03().Run(true); // 2
-        new Day04().Run(); // 7
-        // new Day05().Run(true);
+        new Day04().Run(true); // 7
+        new Day05().Run();
         // new Day06().Run(true);
         // new Day07().Run(true);
         // new Day08().Run(true);

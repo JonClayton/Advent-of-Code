@@ -1,4 +1,7 @@
-﻿namespace AdventOfCode.Tools;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Security.Cryptography;
+
+namespace AdventOfCode.Tools;
 
 public static class Utilities
 {
@@ -62,5 +65,22 @@ public static class Utilities
                 return options.Select(input => new List<TType>(permutation).Append(input).ToList());
             }).ToList();
         return permutations;
+    }
+    
+    public static bool StartsWithZeros(byte[] bytes, long count)
+    {
+        var byteZero = byte.Parse("0", CultureInfo.InvariantCulture);
+        while (bytes.Length > 16 - count / 2)
+        {
+            if (bytes[0] != byteZero) return false;
+            bytes = bytes[1..];
+        }
+        return count % 2 == 00 || Convert.ToHexString(bytes[..1]).StartsWith('0');
+    }
+    
+    [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
+    public static byte[] UseBrokenHashAlgorithm(string key, long num)
+    {
+        return MD5.HashData(Encoding.UTF8.GetBytes($"{key}{num}"));
     }
 }

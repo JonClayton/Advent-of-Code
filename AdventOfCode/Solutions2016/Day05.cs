@@ -1,19 +1,38 @@
 namespace AdventOfCode.Solutions2016;
 
-public class Day05 : Solution<long?>
+public class Day05 : Solution<string>
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override string FirstSolution(InputObject input)
     {
-        return GeneralSolution(input.Strings, true);
+        return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override string SecondSolution(InputObject input)
     {
-        return GeneralSolution(input.Strings, false);
+        return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(List<string> lines, bool isSecondSolution = false)
+    private static string GeneralSolution(InputObject input, bool isSecondSolution = false)
     {
-        return isSecondSolution ? 42 : lines.Count;
+        var results = new Dictionary<int, char>();
+        long counter = 0;
+        while (results.Count < 8)
+        {
+            var hash = Utilities.UseBrokenHashAlgorithm(input.FirstString, counter);
+            if (Utilities.StartsWithZeros(hash, 5))
+            {
+                if (isSecondSolution)
+                {
+                    var indexCandidate = Convert.ToHexString(hash[2..3])[1].ToString();
+                    if (int.TryParse(indexCandidate, out var index) && index < 8) results.TryAdd(index, Convert.ToHexString(hash[3..4])[0]);
+                }
+                else results.Add(results.Count, Convert.ToHexString(hash[2..3])[1]);
+            }
+            counter++;
+        }
+
+        return string.Concat(Enumerable.Range(0, 8).Select(i => results[i])).ToLowerInvariant();
     }
 }
+
+// F9A2C309875E05C5A5D09F1B8C4
