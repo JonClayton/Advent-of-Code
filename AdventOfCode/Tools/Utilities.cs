@@ -5,6 +5,13 @@ namespace AdventOfCode.Tools;
 
 public static class Utilities
 {
+    public static void ConsoleInColor(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
+    
     private static List<int> Factor(int number)
     {
         return Factor((long)number).Select(n => (int)n).ToList();

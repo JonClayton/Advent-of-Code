@@ -1,6 +1,6 @@
 namespace AdventOfCode.Tools;
 
-public partial class InputObject(List<string> input)
+public partial class InputObject(IEnumerable<string> input)
 {
     [GeneratedRegex(@"-\d+|\d+")]
     private static partial Regex ParseNumbers();
@@ -23,13 +23,22 @@ public partial class InputObject(List<string> input)
         }
     }
 
-
-    public List<List<string>> Separated =>
-    [
-        input[..input.FindIndex(string.IsNullOrEmpty)], input[(input.FindIndex(string.IsNullOrEmpty) + 1)..]
-    ];
+    public List<List<string>> Separated
+    {
+        get
+        {
+            var list = input.ToList();
+            var index = list.FindIndex(string.IsNullOrEmpty);
+            if (index == -1) return [list];
+            return
+            [
+                list[..index], list[(index + 1)..]
+            ];
+        }
+    }
     
+
     public List<List<string>> Split => input.Select(line => line.Split(",").Select(s => s.Trim()).ToList()).ToList();
 
-    public List<string> Strings => input;
+    public List<string> Strings => input.ToList();
 }

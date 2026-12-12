@@ -16,5 +16,6 @@ public static class StringExtensions
         {
             return string.Compare(source, b, StringComparison.Ordinal) < 0 ? source + b : b + source;
         }
+        
     }
 }
