@@ -1,20 +1,20 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day23 : Solution<long?>
+public class Day23 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
-        var registers = new Registers(input.Strings);
+        var registers = new Registers(input.StringList);
         if (isSecondSolution) registers.A.Increment();
         registers.ProcessInstructions();
         return registers.B.Value;
@@ -22,13 +22,13 @@ public class Day23 : Solution<long?>
 
     private class Registers
     {
-        private readonly List<(string, Register, int)> _instructions;
         public readonly Register A = new();
         public readonly Register B = new();
+        private readonly List<(string, Register, int)> _instructions;
 
         public Registers(List<string> lines)
         {
-            _instructions = lines.Select(ParseLine).ToList();
+            _instructions = [.. lines.Select(ParseLine)];
         }
 
         public void ProcessInstructions()

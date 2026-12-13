@@ -19,9 +19,9 @@ public class Map<TType>
         var yOffset = isCentered ? input.Count / 2 : 0;
         Locations = CreateDirectory(input.SelectMany((line, y) =>
         {
-            var xOffset =  isCentered ? line.Count / 2 : 0;
+            var xOffset = isCentered ? line.Count / 2 : 0;
             return line.Select((value, x) => new Location<TType>
-                { Coordinates = new Vector2(x- xOffset, y - yOffset), Value = value });
+                { Coordinates = new Vector2(x - xOffset, y - yOffset), Value = value });
         }));
         CurrentLocation = Locations[startLocation];
         AssignNeighbors();
@@ -34,7 +34,7 @@ public class Map<TType>
     {
         if (CurrentLocation.Neighbors.TryGetValue(direction, out var nextLocation)) CurrentLocation = nextLocation;
     }
-    
+
     public void Move(int distance)
     {
         var newCoordinates = CurrentLocation.Coordinates + Vector2.Multiply(Tools.Moves[_direction], distance);

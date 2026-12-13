@@ -1,12 +1,7 @@
 namespace AdventOfCode11.Tools.Extensions;
 
-public static class NumericExtensions
+public static class IntExtensions
 {
-    public static int Product(this IEnumerable<int> nums)
-    {
-        return nums.Aggregate(1, (i, i1) => i * i1);
-    }
-    
     extension(int)
     {
         /// <summary>Converts the string representation of a number in invariant culture to its 32-bit signed integer equivalent.</summary>

@@ -1,6 +1,6 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day16 : Solution<long?>
+public class Day16 : Solution
 {
     private static readonly Dictionary<string, int> ExactPossessions = new()
     {
@@ -38,14 +38,14 @@ public class Day16 : Solution<long?>
         { "pomeranians", 3 }
     };
 
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
-        return input.Strings.Select(line => new Sue(line)).ToList().Single(IsRightSue).Number;
+        return input.StringList.Select(line => new Sue(line)).ToList().Single(IsRightSue).Number;
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
-        return input.Strings.Select(line => new Sue(line)).ToList().Single(IsRightSue2).Number;
+        return input.StringList.Select(line => new Sue(line)).ToList().Single(IsRightSue2).Number;
     }
 
 

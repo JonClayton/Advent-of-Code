@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="AdventOfCode11Tests" />
+        <InternalsVisibleTo Include="AdventOfCode11Tests"/>
     </ItemGroup>
-    
+
 </Project>

@@ -38,7 +38,7 @@ public partial class InputObject(IEnumerable<string> input)
     }
     
 
-    public List<List<string>> Split => input.Select(line => line.Split(",").Select(s => s.Trim()).ToList()).ToList();
+    public List<List<string>> Split => [.. input.Select(line => line.Split(",").Select(s => s.Trim()).ToList())];
 
-    public List<string> Strings => input.ToList();
+    public List<string> Strings => [.. input];
 }

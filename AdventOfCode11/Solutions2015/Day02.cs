@@ -1,6 +1,3 @@
-using AdventOfCode11.Tools;
-using AdventOfCode11.Tools.Extensions;
-
 namespace AdventOfCode11.Solutions2015;
 
 public class Day02 : Solution
@@ -21,6 +18,6 @@ public class Day02 : Solution
 
     private static long GeneralSolution(string input, Func<List<int>, long> selector)
     {
-        return input.ToIntegerLists.Select(selector).Sum();
+        return input.IntegerLists.Select(selector).Sum();
     }
 }

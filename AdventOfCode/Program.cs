@@ -7,7 +7,6 @@ global using AdventOfCode.Maps;
 global using AdventOfCode.Tools;
 global using AdventOfCode.Tools.Extensions;
 
-using AdventOfCode.Solutions2015;
 using AdventOfCode.Solutions2016;
 using AdventOfCode.Solutions2017;
 using AdventOfCode.Solutions2018;
@@ -21,7 +20,6 @@ using AdventOfCode.Solutions2025;
 using AdventOfCode.Solutions9999;
 
 new Year().Run(true);
-new Year2015().Run();
 new Year2016().Run(true);
 new Year2017().Run(true);
 new Year2018().Run(true);

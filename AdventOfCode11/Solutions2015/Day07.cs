@@ -22,11 +22,11 @@ public partial class Day07 : Solution
     private long GeneralSolution(string input, bool isSecond = false)
     {
         _wireSignals.Clear();
-        var instructions = input.ToStringList.Select(line => line.Split(" -> ")).Select(halves => new Instruction(halves))
+        var instructions = input.StringList.Select(line => line.Split(" -> ")).Select(halves => new Instruction(halves))
             .ToList();
         if (isSecond) instructions.Add(new Instruction(["46065", "b"]));
         while (instructions.Count > 0)
-            instructions = instructions.Where(instruction => !TryFollowInstruction(instruction)).ToList();
+            instructions = [.. instructions.Where(instruction => !TryFollowInstruction(instruction))];
         return _wireSignals["a"];
     }
 
@@ -63,7 +63,7 @@ public partial class Day07 : Solution
             Target = inputs[1];
             var match = InstructionRegex().Match(inputs[0]);
             Action = match.Success ? match.Groups[1].Value : string.Empty;
-            Remainder = inputs[0].Split(Action).Select(str => str.Trim()).ToList();
+            Remainder = [.. inputs[0].Split(Action).Select(str => str.Trim())];
         }
 
         public string Action { get; }

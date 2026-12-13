@@ -8,7 +8,7 @@ public class SolutionsTests
     [TestMethod]
     public void LongResultsReadsAsTypedInputs()
     {   
-        var act = () =>  new YearTest().Run();
+        var act = () =>  new YearTest().Run(false);
         act.Should().NotThrow();
     } 
 }

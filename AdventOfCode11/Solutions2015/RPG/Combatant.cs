@@ -1,4 +1,4 @@
-namespace AdventOfCode.Solutions2015.RPG;
+namespace AdventOfCode11.Solutions2015.RPG;
 
 public class Combatant(int hitPoints, int damage, int armorClass = 0)
 {

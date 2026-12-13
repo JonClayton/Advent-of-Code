@@ -14,7 +14,7 @@ public class Day09 : Solution
 
     private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
-        var pairs = input.ToStringList.Select(line => new CityPair(line)).ToList();
+        var pairs = input.StringList.Select(line => new CityPair(line)).ToList();
         var pairDistances =
             pairs.ToDictionary(pair => pair.Cities[0].ConcatInOrder(pair.Cities[1]), pair => pair.Distance);
         var cities = pairs.SelectMany(pair => pair.Cities).ToHashSet();
@@ -34,7 +34,7 @@ public class Day09 : Solution
         {
             var chunks = input.Split(" = ");
             Distance = long.Parse(chunks[1], CultureInfo.InvariantCulture);
-            Cities = chunks[0].Split(" to ").ToList();
+            Cities = [.. chunks[0].Split(" to ")];
         }
 
         public List<string> Cities { get; }

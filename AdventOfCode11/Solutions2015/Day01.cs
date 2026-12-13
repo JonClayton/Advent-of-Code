@@ -10,7 +10,8 @@ public class Day01 : Solution
     protected override long SecondSolution(string input)
     {
         var floor = 0;
-        return input.TakeWhile(NotInBasement).Count() + 1; 
+        return input.TakeWhile(NotInBasement).Count() + 1;
+
         bool NotInBasement(char c)
         {
             floor += c == '(' ? 1 : -1;

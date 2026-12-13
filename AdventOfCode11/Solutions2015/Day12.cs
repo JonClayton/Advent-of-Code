@@ -1,18 +1,18 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day12 : Solution<long?>
+public class Day12 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return input.Integers.Sum();
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
-        return Value(JsonNode.Parse(input.FirstString)!);
+        return Value(JsonNode.Parse(input)!);
 
         long Value(dynamic value)
         {

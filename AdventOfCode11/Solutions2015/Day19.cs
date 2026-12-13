@@ -1,6 +1,6 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public partial class Day19 : Solution<long?>
+public partial class Day19 : Solution
 {
     [GeneratedRegex("[A-Z]")]
     private static partial Regex Caps();
@@ -8,7 +8,7 @@ public partial class Day19 : Solution<long?>
     [GeneratedRegex("Ar|Y")]
     private static partial Regex SpecialAtoms();
 
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         var (rules, molecule) = Parse(input);
         return rules.Aggregate(new HashSet<string>(),
@@ -16,13 +16,13 @@ public partial class Day19 : Solution<long?>
                 molecule[..match.Index] + fabricator.Key + molecule[(match.Index + match.Length)..]))).Count;
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         var (_, molecule) = Parse(input);
         return Caps().Count(molecule) - 2 * SpecialAtoms().Count(molecule) - (molecule.Contains('Y') ? 1 : 0);
     }
 
-    private static (Dictionary<string, Regex>, string) Parse(InputObject input)
+    private static (Dictionary<string, Regex>, string) Parse(string input)
     {
         return (
             input.Separated.First().Select(r => r.Split(" => "))

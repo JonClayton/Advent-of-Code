@@ -21,7 +21,7 @@ public partial class Day06 : Solution
         return GeneralSolution(false);
     }
 
-    protected void ResetSolution()
+    private void ResetSolution()
     {
         foreach (var key in _lightGrid.Locations.Keys) _lightGrid.Locations[key].Value = 0;
     }
@@ -71,8 +71,8 @@ public partial class Day06 : Solution
     private void ReadInstructions(string input)
     {
         // if (AreInputsNew)
-            _instructions = input.ToStringList.Select(line => new Instruction(InstructionRegex().Match(line).Groups))
-                .ToList();
+        _instructions =
+            [.. input.StringList.Select(line => new Instruction(InstructionRegex().Match(line).Groups))];
     }
 
     private class Instruction(GroupCollection captures)

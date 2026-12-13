@@ -13,12 +13,12 @@ public partial class Day05 : Solution
 
     protected override long FirstSolution(string input)
     {
-        return input.ToStringList.Where(IsNiceFirst).Count();
+        return input.StringList.Where(IsNiceFirst).Count();
     }
 
     protected override long SecondSolution(string input)
     {
-        return input.ToStringList.Where(IsNiceSecond).Count();
+        return input.StringList.Where(IsNiceSecond).Count();
     }
 
     private static bool HasBookends(string arg)

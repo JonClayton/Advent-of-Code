@@ -13,4 +13,11 @@ public static class Tools
         { Direction.W, -Vector2.UnitX },
         { Direction.Nw, Vector2.UnitY - Vector2.UnitX }
     };
+
+    public static List<List<char>> CreateGrid(string input)
+    {
+        var map = input.StringList.Select(line => line.Select(c => c).ToList()).ToList();
+        map.Reverse();
+        return map;
+    }
 }

@@ -2,11 +2,9 @@
 global using System.Numerics;
 global using System.Text;
 global using System.Text.RegularExpressions;
-
 global using AdventOfCode11.Tools;
 global using AdventOfCode11.Tools.Extensions;
 global using AdventOfCode11.Tools.Maps;
-
 using System.Runtime.CompilerServices;
 using AdventOfCode11.Solutions2015;
 

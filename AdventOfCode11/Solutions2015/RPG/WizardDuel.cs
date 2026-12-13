@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Solutions2015.RPG;
+﻿namespace AdventOfCode11.Solutions2015.RPG;
 
 public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution = false) : Battle(wizard, monster)
 {
@@ -33,13 +33,16 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
 
     public List<Spell> AvailableSpells(long minManaToWin)
     {
-        var result = new HashSet<Spell> { Spell.Missile };
-        result.AddRange(Spells.Where(spell => spell.Value <= wizard.Mana && spell.Value < minManaToWin - ManaConsumed)
-            .Select(spell => spell.Key));
+        HashSet<Spell> result =
+        [
+            Spell.Missile,
+            .. Spells.Where(spell => spell.Value <= wizard.Mana && spell.Value < minManaToWin - ManaConsumed)
+                .Select(spell => spell.Key)
+        ];
         if (_poisonTimer > 1) result.Remove(Spell.Poison);
         if (_rechargeTimer > 1) result.Remove(Spell.Recharge);
         if (_shieldTimer > 1) result.Remove(Spell.Shield);
-        return result.ToList();
+        return [.. result];
     }
 
     private void FightRound(Spell spell)

@@ -10,6 +10,7 @@ public abstract class YearBase
             Console.WriteLine($"Skipping Year: {year}");
             return;
         }
+
         Console.WriteLine();
         Console.WriteLine($"Running Year: {year}");
         Run();

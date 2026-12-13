@@ -1,24 +1,24 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day24 : Solution<long?>
+public class Day24 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
         var isTargetHit = false;
         var packages = input.Longs.OrderDescending().ToList();
         var target = packages.Sum() / (isSecondSolution ? 4 : 3);
         var sets = new List<HashSet<long>> { new() };
-        while (!isTargetHit) sets = sets.SelectMany(Permutate).ToList();
+        while (!isTargetHit) sets = [.. sets.SelectMany(Permutate)];
         return sets.Where(set => set.Sum() == target).Select(item => item.Product()).Min();
 
         IEnumerable<HashSet<long>> Permutate(HashSet<long> set)
@@ -27,7 +27,7 @@ public class Day24 : Solution<long?>
             if (packages.Contains(remainingToTarget))
             {
                 isTargetHit = true;
-                return [[..set, remainingToTarget]];
+                return [[.. set, remainingToTarget]];
             }
 
             if (isTargetHit) return [];

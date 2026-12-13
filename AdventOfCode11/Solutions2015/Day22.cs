@@ -1,18 +1,20 @@
-namespace AdventOfCode.Solutions2015;
+using AdventOfCode11.Solutions2015.RPG;
 
-public class Day22 : Solution<long?>
+namespace AdventOfCode11.Solutions2015;
+
+public class Day22 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
         var minManaToWin = long.MaxValue;
         var duels = new Queue<WizardDuel>();

@@ -1,6 +1,6 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public partial class Day11 : Solution<string>
+public partial class Day11 : Solution
 {
     [GeneratedRegex("i|o|l")]
     private static partial Regex HasBadRegex();
@@ -8,19 +8,19 @@ public partial class Day11 : Solution<string>
     [GeneratedRegex(@"(.)\1")]
     private static partial Regex HasPairRegex();
 
-    protected override string FirstSolution(InputObject input)
+    protected override string FirstStringSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override string SecondSolution(InputObject input)
+    protected override string SecondStringSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static string GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static string GeneralSolution(string input, bool isSecondSolution = false)
     {
-        var password = input.FirstString;
+        var password = input;
         while (true)
         {
             password = Increment(password);

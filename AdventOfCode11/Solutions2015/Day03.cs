@@ -1,5 +1,3 @@
-using System.Numerics;
-
 namespace AdventOfCode11.Solutions2015;
 
 public class Day03 : Solution

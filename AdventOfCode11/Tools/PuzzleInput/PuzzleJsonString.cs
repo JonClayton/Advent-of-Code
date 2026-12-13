@@ -4,9 +4,11 @@ namespace AdventOfCode11.Tools.PuzzleInput;
 
 public class PuzzleJsonString : PuzzleJson
 {
-    [JsonPropertyName("test_1_results"), JsonInclude]
+    [JsonPropertyName("test_1_results")]
+    [JsonInclude]
     public List<string> Test1Results { get; init; } = [];
 
-    [JsonPropertyName("test_2_results"), JsonInclude]
+    [JsonPropertyName("test_2_results")]
+    [JsonInclude]
     public List<string> Test2Results { get; init; } = [];
 }

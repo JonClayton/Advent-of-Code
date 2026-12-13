@@ -1,4 +1,4 @@
-namespace AdventOfCode.Solutions2015.RPG;
+namespace AdventOfCode11.Solutions2015.RPG;
 
 public class Build
 {
@@ -9,7 +9,7 @@ public class Build
         Damage = items.Select(i => i.Damage).Sum();
     }
 
-    public static List<Build> AvailableBuilds { get; } = GetAllBuilds().OrderBy(build => build.Cost).ToList();
+    public static List<Build> AvailableBuilds { get; } = [.. GetAllBuilds().OrderBy(build => build.Cost)];
 
     public int ArmorClass { get; }
     public int Cost { get; }

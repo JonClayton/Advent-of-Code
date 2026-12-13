@@ -1,18 +1,18 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day15 : Solution<long?>
+public class Day15 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
         var ingredients = input.IntegerLists.Select(line => new Ingredient(line)).ToList();
         var recipes = PopulateRecipes(ingredients, [new Recipe()]);

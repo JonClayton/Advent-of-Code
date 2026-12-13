@@ -1,20 +1,20 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day13 : Solution<long?>
+public class Day13 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private static long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
-        var relationships = input.Strings.Select(line => new Relationship(line)).ToList();
+        var relationships = input.StringList.Select(line => new Relationship(line)).ToList();
         var guests = relationships.Select(relationship => relationship.Person).ToHashSet();
         if (isSecondSolution)
         {

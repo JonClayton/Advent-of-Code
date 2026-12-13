@@ -1,33 +1,35 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day18 : Solution<long?>
+public class Day18 : Solution
 {
     private HashSet<Vector2> _corners = [];
     private Map<bool> _lightGrid = null!;
 
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         return GeneralSolution(input);
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return GeneralSolution(input, true);
     }
 
-    private long GeneralSolution(InputObject input, bool isSecondSolution = false)
+    private long GeneralSolution(string input, bool isSecondSolution = false)
     {
         _lightGrid =
-            new Map<bool>(input.GridInputs.Select(line => line.Select(c => c == '#').ToList()).ToList(), Vector2.Zero);
+            new Map<bool>([.. Tools.Maps.Tools.CreateGrid(input).Select(line => line.Select(c => c == '#').ToList())],
+                Vector2.Zero);
+        var size = input.StringList.Count - 1;
         _corners =
         [
-            Vector2.Zero, Vector2.UnitX * (input.Strings.First().Length - 1), Vector2.UnitY * (input.Strings.Count - 1),
-            Vector2.UnitX * (input.Strings.First().Length - 1) + Vector2.UnitY * (input.Strings.Count - 1)
+            Vector2.Zero, Vector2.UnitX * size, Vector2.UnitY * size,
+            Vector2.UnitX * size + Vector2.UnitY * size
         ];
         if (isSecondSolution)
             foreach (var vector in _corners)
                 _lightGrid.Locations[vector].Value = true;
-        var iterations = input.Strings.First().Length == 6 ? 5 : 100;
+        var iterations = input.Length == 6 ? 5 : 100;
         while (iterations > 0)
         {
             iterations--;
@@ -40,8 +42,11 @@ public class Day18 : Solution<long?>
 
     private List<Vector2> CalculateUpdates(bool isSecondSolution)
     {
-        return _lightGrid.Locations.Values.Where(IsStateChanged)
-            .Select(location => location.Coordinates).ToList();
+        return
+        [
+            .. _lightGrid.Locations.Values.Where(IsStateChanged)
+                .Select(location => location.Coordinates)
+        ];
 
         bool IsStateChanged(Location<bool> locationWithNeighbors)
         {

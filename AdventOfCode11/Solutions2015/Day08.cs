@@ -21,8 +21,8 @@ public partial class Day08 : Solution
     private static long GeneralSolution(string input, bool isSecondSolution = false)
     {
         return isSecondSolution
-            ? input.ToStringList.Select(EncodeCountDelta).Sum()
-            : input.ToStringList.Select(DecodeCountDelta).Sum();
+            ? input.StringList.Select(EncodeCountDelta).Sum()
+            : input.StringList.Select(DecodeCountDelta).Sum();
     }
 
     private static long DecodeCountDelta(string line)

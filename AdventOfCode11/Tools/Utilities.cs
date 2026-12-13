@@ -11,7 +11,37 @@ public static class Utilities
         Console.WriteLine(text);
         Console.ResetColor();
     }
-    
+
+    public static List<long> Factor(long number)
+    {
+        if (number == 0) return [];
+        var factors = new HashSet<long> { 1, number };
+        if (number == 1) return [.. factors.OrderBy(f => f)];
+        var top = (int)Math.Sqrt(number);
+        if (top * top == number)
+        {
+            factors.Add(top);
+            var moreFactors = Factor(top);
+            foreach (var f1 in moreFactors)
+            foreach (var f2 in moreFactors)
+                factors.Add(f1 * f2);
+            return [.. factors.OrderBy(value => value)];
+        }
+
+        for (var factor = 2; factor <= top + 1; ++factor)
+        {
+            if (number % factor != 0) continue;
+            factors.Add(factor);
+            var moreFactors = Factor(number / factor);
+            var evenMoreFactors = moreFactors.Select(f => f * factor).ToList();
+            factors.AddRange(evenMoreFactors);
+            factors.AddRange(moreFactors);
+            return [.. factors.OrderBy(value => value)];
+        }
+
+        return [.. factors.OrderBy(value => value)];
+    }
+
     public static long FindMaxMinLookup<TType>(List<List<TType>> lists, Dictionary<TType, long> dictionary,
         bool isMax = true) where TType : notnull
     {
@@ -25,7 +55,7 @@ public static class Utilities
             return isMax ? value > tracker : value < tracker;
         }
     }
-    
+
     public static List<List<TType>> GetPermutations<TType>(HashSet<TType> inputs)
     {
         var permutations = inputs.Select(input => new List<TType> { input }).ToList();
@@ -41,7 +71,7 @@ public static class Utilities
             ];
         return permutations;
     }
-    
+
     public static bool StartsWithZeros(byte[] bytes, long count)
     {
         var byteZero = byte.Parse("0", CultureInfo.InvariantCulture);
@@ -50,9 +80,10 @@ public static class Utilities
             if (bytes[0] != byteZero) return false;
             bytes = bytes[1..];
         }
+
         return count % 2 == 00 || Convert.ToHexString(bytes[..1]).StartsWith('0');
     }
-    
+
     [SuppressMessage("Microsoft.Performance", "CA5351: Do Not Use Broken Cryptographic Algorithms")]
     public static byte[] UseBrokenHashAlgorithm(string key, long num)
     {

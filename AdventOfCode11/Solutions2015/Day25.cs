@@ -1,8 +1,8 @@
-namespace AdventOfCode.Solutions2015;
+namespace AdventOfCode11.Solutions2015;
 
-public class Day25 : Solution<long?>
+public class Day25 : Solution
 {
-    protected override long? FirstSolution(InputObject input)
+    protected override long FirstSolution(string input)
     {
         var row = input.Integers[0];
         var column = input.Integers[1];
@@ -18,7 +18,7 @@ public class Day25 : Solution<long?>
         return result;
     }
 
-    protected override long? SecondSolution(InputObject input)
+    protected override long SecondSolution(string input)
     {
         return 42;
     }
