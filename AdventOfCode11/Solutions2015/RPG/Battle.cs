@@ -2,21 +2,20 @@
 
 public class Battle(Combatant hero, Combatant monster)
 {
-    public bool IsHeroWinner => Monster.IsDead;
     private Combatant Hero { get; } = hero;
     protected Combatant Monster { get; } = monster;
 
-
     public Battle FightToTheDeath()
     {
-        while (Monster.IsDead == Hero.IsDead) FightRound();
+        while (Monster.IsAlive && Hero.IsAlive) FightRound();
         return this;
     }
 
+    public bool IsHeroWinner => Hero.IsAlive && !Monster.IsAlive;
+    
     private void FightRound()
     {
         Hero.Hits(Monster);
-        if (Monster.IsDead) return;
-        Monster.Hits(Hero);
+        if (Monster.IsAlive) Monster.Hits(Hero);
     }
 }

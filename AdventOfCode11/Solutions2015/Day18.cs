@@ -15,6 +15,29 @@ public class Day18 : Solution
         return GeneralSolution(input, true);
     }
 
+    private List<Vector2> CalculateUpdates(bool isSecondSolution)
+    {
+        return
+        [
+            .. _lightGrid.Locations.Values.Where(IsStateChanged)
+                .Select(location => location.Coordinates)
+        ];
+
+        bool IsStateChanged(Location<bool> locationWithNeighbors)
+        {
+            if (isSecondSolution && _corners.Contains(locationWithNeighbors.Coordinates))
+                return !locationWithNeighbors.Value;
+            var countNeighborsOn = locationWithNeighbors.Neighbors.Values.Count(neighbor => neighbor.Value);
+            if (countNeighborsOn == 3) return !locationWithNeighbors.Value;
+            return countNeighborsOn != 2 && locationWithNeighbors.Value;
+        }
+    }
+
+    private void ExecuteUpdate(List<Vector2> updates)
+    {
+        updates.ForEach(update => _lightGrid.Locations[update].Value ^= true);
+    }
+
     private long GeneralSolution(string input, bool isSecondSolution = false)
     {
         _lightGrid =
@@ -38,28 +61,5 @@ public class Day18 : Solution
         }
 
         return _lightGrid.Locations.Values.Count(location => location.Value);
-    }
-
-    private List<Vector2> CalculateUpdates(bool isSecondSolution)
-    {
-        return
-        [
-            .. _lightGrid.Locations.Values.Where(IsStateChanged)
-                .Select(location => location.Coordinates)
-        ];
-
-        bool IsStateChanged(Location<bool> locationWithNeighbors)
-        {
-            if (isSecondSolution && _corners.Contains(locationWithNeighbors.Coordinates))
-                return !locationWithNeighbors.Value;
-            var countNeighborsOn = locationWithNeighbors.Neighbors.Values.Count(neighbor => neighbor.Value);
-            if (countNeighborsOn == 3) return !locationWithNeighbors.Value;
-            return countNeighborsOn != 2 && locationWithNeighbors.Value;
-        }
-    }
-
-    private void ExecuteUpdate(List<Vector2> updates)
-    {
-        updates.ForEach(update => _lightGrid.Locations[update].Value ^= true);
     }
 }

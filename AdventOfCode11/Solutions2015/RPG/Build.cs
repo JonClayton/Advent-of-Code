@@ -10,7 +10,6 @@ public class Build
     }
 
     public static List<Build> AvailableBuilds { get; } = [.. GetAllBuilds().OrderBy(build => build.Cost)];
-
     public int ArmorClass { get; }
     public int Cost { get; }
     public int Damage { get; }

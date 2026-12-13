@@ -58,6 +58,9 @@ public partial class Day07 : Solution
 
     private partial class Instruction
     {
+        [GeneratedRegex("([A-Z]+)")]
+        private static partial Regex InstructionRegex();
+        
         public Instruction(string[] inputs)
         {
             Target = inputs[1];
@@ -69,8 +72,5 @@ public partial class Day07 : Solution
         public string Action { get; }
         public List<string> Remainder { get; }
         public string Target { get; }
-
-        [GeneratedRegex("([A-Z]+)")]
-        private static partial Regex InstructionRegex();
     }
 }

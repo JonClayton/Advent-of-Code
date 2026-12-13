@@ -9,12 +9,3 @@ public class Wizard(int hitPoints, int mana, int damage = 0, int armorClass = 0)
 
     public int Mana { get; set; } = mana;
 }
-
-public enum Spell
-{
-    Drain,
-    Missile,
-    Poison,
-    Recharge,
-    Shield
-}

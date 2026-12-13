@@ -25,7 +25,9 @@ public class Day22 : Solution
             var duel = duels.Dequeue();
             if (duel.ManaConsumed >= minManaToWin) continue;
             if (duel.IsWizardWinner is null)
-                duel.AvailableSpells(minManaToWin).ForEach(spell => duels.Enqueue(new WizardDuel(duel, spell)));
+                foreach (var spell in duel.AvailableSpells(minManaToWin))
+                    duels.Enqueue(new WizardDuel(duel, spell));
+            
             else if (duel.IsWizardWinner.Value) minManaToWin = duel.ManaConsumed;
         }
 

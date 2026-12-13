@@ -11,20 +11,7 @@ public class Day17 : Solution
     {
         return GeneralSolution(input, true);
     }
-
-    private static long GeneralSolution(string input, bool isSecondSolution = false)
-    {
-        var liters = input.Integers.Count > 5 ? 150 : 25;
-        if (!isSecondSolution) return EvaluateTree(input.Integers, liters);
-        var unitLimit = 0;
-        while (true)
-        {
-            var result = EvaluateTree(input.Integers, liters, unitLimit);
-            if (result > 0) return result;
-            unitLimit++;
-        }
-    }
-
+    
     private static long EvaluateTree(List<int> sizes, int target, int unitLimit = int.MaxValue, int index = 0,
         int current = 0, int units = 0)
     {
@@ -39,5 +26,18 @@ public class Day17 : Solution
         return sizes[index] + current < target && unitLimit > units + 1
             ? skipToNext + EvaluateTree(sizes, target, unitLimit, index + 1, current + size, units + 1)
             : skipToNext;
+    }
+
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
+    {
+        var liters = input.Integers.Count > 5 ? 150 : 25;
+        if (!isSecondSolution) return EvaluateTree(input.Integers, liters);
+        var unitLimit = 0;
+        while (true)
+        {
+            var result = EvaluateTree(input.Integers, liters, unitLimit);
+            if (result > 0) return result;
+            unitLimit++;
+        }
     }
 }

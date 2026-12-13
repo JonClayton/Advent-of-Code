@@ -1,4 +1,4 @@
-using AdventOfCode11.Tools;
+using AdventOfCode11.Tools.PuzzleInput;
 
 namespace AdventOfCode11Tests.Tools;
 

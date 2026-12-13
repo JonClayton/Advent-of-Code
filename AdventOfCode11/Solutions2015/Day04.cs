@@ -19,5 +19,3 @@ public class Day04 : Solution
         return result;
     }
 }
-
-// Day04 solved in 222ms: part 1 = 254575 (54ms), part 2 = 1038736 (168ms)

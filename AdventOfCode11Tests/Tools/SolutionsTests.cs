@@ -1,4 +1,6 @@
-using AdventOfCode11.SolutionsTest;
+global using AdventOfCode11.Tools;
+
+using AdventOfCode11Tests.SolutionsTest;
 
 namespace AdventOfCode11Tests.Tools;
 

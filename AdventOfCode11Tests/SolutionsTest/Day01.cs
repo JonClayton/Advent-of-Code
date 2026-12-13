@@ -1,4 +1,4 @@
-namespace AdventOfCode11.SolutionsTest;
+namespace AdventOfCode11Tests.SolutionsTest;
 
 public class Day01 : Solution
 {

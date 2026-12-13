@@ -17,14 +17,7 @@ public partial class Day08 : Solution
     {
         return GeneralSolution(input, true);
     }
-
-    private static long GeneralSolution(string input, bool isSecondSolution = false)
-    {
-        return isSecondSolution
-            ? input.StringList.Select(EncodeCountDelta).Sum()
-            : input.StringList.Select(DecodeCountDelta).Sum();
-    }
-
+    
     private static long DecodeCountDelta(string line)
     {
         return line.Length - AsciiRegex()
@@ -34,5 +27,12 @@ public partial class Day08 : Solution
     private static long EncodeCountDelta(string line)
     {
         return EncodingRegex().Count(line) + 2;
+    }
+
+    private static long GeneralSolution(string input, bool isSecondSolution = false)
+    {
+        return isSecondSolution
+            ? input.StringList.Select(EncodeCountDelta).Sum()
+            : input.StringList.Select(DecodeCountDelta).Sum();
     }
 }

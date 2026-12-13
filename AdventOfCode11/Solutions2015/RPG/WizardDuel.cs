@@ -25,13 +25,22 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
         _shieldTimer = duel._shieldTimer;
         FightRound(nextSpell);
     }
+    
+    public enum Spell
+    {
+        Drain,
+        Missile,
+        Poison,
+        Recharge,
+        Shield
+    }
 
     public bool? IsWizardWinner { get; private set; }
     public long ManaConsumed { get; private set; }
 
     private Wizard Wizard => wizard;
 
-    public List<Spell> AvailableSpells(long minManaToWin)
+    public HashSet<Spell> AvailableSpells(long minManaToWin)
     {
         HashSet<Spell> result =
         [
@@ -42,26 +51,7 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
         if (_poisonTimer > 1) result.Remove(Spell.Poison);
         if (_rechargeTimer > 1) result.Remove(Spell.Recharge);
         if (_shieldTimer > 1) result.Remove(Spell.Shield);
-        return [.. result];
-    }
-
-    private void FightRound(Spell spell)
-    {
-        if (_isSecondSolution)
-        {
-            wizard.HitPoints--;
-            if (wizard.HitPoints <= 0)
-            {
-                IsWizardWinner = false;
-                return;
-            }
-        }
-
-        if (EffectsKillMonster()) return;
-        if (SpellEndsDuel(spell)) return;
-        if (EffectsKillMonster()) return;
-        Monster.Hits(wizard);
-        if (wizard.HitPoints <= 0) IsWizardWinner = false;
+        return result;
     }
 
     private bool EffectsKillMonster()
@@ -91,6 +81,25 @@ public class WizardDuel(Wizard wizard, Combatant monster, bool isSecondSolution 
         if (Monster.HitPoints > 0) return false;
         IsWizardWinner = true;
         return true;
+    }
+    
+    private void FightRound(Spell spell)
+    {
+        if (_isSecondSolution)
+        {
+            wizard.HitPoints--;
+            if (wizard.HitPoints <= 0)
+            {
+                IsWizardWinner = false;
+                return;
+            }
+        }
+
+        if (EffectsKillMonster()) return;
+        if (SpellEndsDuel(spell)) return;
+        if (EffectsKillMonster()) return;
+        Monster.Hits(wizard);
+        if (wizard.HitPoints <= 0) IsWizardWinner = false;
     }
 
     private bool SpellEndsDuel(Spell spell)
